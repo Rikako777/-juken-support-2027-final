@@ -369,6 +369,16 @@
             return JSON.parse(JSON.stringify(INITIAL_MOMO_DATA));
           }
           const parsed = JSON.parse(raw);
+          // データの版が新しくなったら、志望校の一覧を新しいものに入れ替える（チェック済み・追加した予定は引き継ぐ）
+          if (parsed.version !== INITIAL_MOMO_DATA.version) {
+            const doneIds = {};
+            (parsed.schools || []).forEach((sc) => (sc.tasks || []).forEach((t) => { if (t.done) doneIds[t.id] = true; }));
+            const fresh = JSON.parse(JSON.stringify(INITIAL_MOMO_DATA));
+            fresh.schools.forEach((sc) => (sc.tasks || []).forEach((t) => { if (doneIds[t.id]) t.done = true; }));
+            fresh.customEvents = parsed.customEvents || [];
+            this.saveData(fresh);
+            return fresh;
+          }
           // 古いリンクの直し（立教の募集要項ページが変わったため）
           (parsed.schools || []).forEach((sc) => {
             const l = sc.links || {};
