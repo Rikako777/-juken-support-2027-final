@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="apple-touch-icon" href="icon-180.png">
+  <title>2027年度 大学受験サポート</title>
+  <style>
+    :root {
+      --base-font-size: 17px;
+      --bg-color: #f9f8f8;
+      --card-bg: #ffffff;
+      --text-main: #1e1f21;
+      --text-sub: #6b6f76;
+      --border-color: #edeae9;
+      --border-strong: #cfcbcb;
+      --primary: #1e1f21;
+      --accent: #f06a6a;
+      --accent-dark: #d84e4e;
+      --danger: #d92d20;
+      --danger-bg: #fff5f5;
+      --danger-border: #f3c2c0;
+      --warning-bg: #fffaf0;
+      --warning-border: #f0dc9f;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(30, 31, 33, 0.05);
+    }
+
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-size: var(--base-font-size); }
+    body {
+      margin: 0;
+      padding: 0 0 92px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fde8ee 0%, #fff1e6 100%);
+      color: #5a3a3f;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #f5d5dc;
+      box-shadow: 0 1px 3px rgba(240, 106, 106, 0.10);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: #5a3a3f; }
+    .header-sub { font-size: 0.8rem; color: var(--text-sub); display: block; }
+
+    .font-toggle-btn {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+
+    main { max-width: 820px; margin: 0 auto; padding: 16px; }
+    .section-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+    .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; line-height: 1.3; }
+    .badge-priority-1 { background: #fdecec; color: #b42318; }
+    .badge-priority-2 { background: #e8effc; color: #3559a8; }
+    .badge-priority-3 { background: #f1f0ee; color: #6b6f76; }
+
+    .deadline-box { border-radius: var(--radius); padding: 16px; margin-bottom: 18px; }
+    .deadline-box.this-week { background: var(--danger-bg); border: 1.5px solid var(--danger-border); }
+    .deadline-box.two-weeks { background: var(--warning-bg); border: 1.5px solid var(--warning-border); }
+    .deadline-item { background: #ffffff; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; margin-top: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
+    .deadline-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .days-left { font-size: 1.1rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .days-left.urgent { background: #e5484d; color: #ffffff; }
+    .days-left.soon { background: #e8930c; color: #ffffff; }
+
+    .conflict-banner { background: var(--danger-bg); border: 1.5px solid var(--danger-border); color: #8b1e1e; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; font-weight: 700; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.3; transition: background 0.15s, box-shadow 0.15s; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: #000000; }
+    .btn-outline { background: #ffffff; color: var(--text-main); border-color: var(--border-strong); }
+    .btn-danger { background: #ffffff; color: var(--danger); border-color: var(--danger-border); }
+    .btn-neutral { background: #f1f0ee; color: var(--text-main); border-color: transparent; }
+    .btn-block { width: 100%; }
+
+    .link-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    @media (min-width: 600px) { .link-grid { grid-template-columns: repeat(3, 1fr); } }
+    .link-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--border-strong); background: #ffffff; color: var(--text-main); }
+    .link-btn:hover { box-shadow: 0 2px 6px rgba(30, 31, 33, 0.10); }
+    .link-btn.disabled { border-color: var(--border-color); background: #f9f8f8; color: #a8a29e; pointer-events: none; }
+
+    .ev-type-appStart { background: #eef7f1; color: #1d6b4f; border-left: 5px solid #3d9970; }
+    .ev-type-appEnd { background: #fdf1f1; color: #a11c15; border-left: 5px solid #e5484d; font-weight: 700; }
+    .ev-type-feeDeadline { background: #fdf6e3; color: #8a5a00; border-left: 5px solid #e8930c; font-weight: 700; }
+    .ev-type-examDate { background: #eef3fd; color: #2f4f9e; border-left: 5px solid #4573d2; font-weight: 700; }
+    .ev-type-resultDate { background: #f3f0fc; color: #51379e; border-left: 5px solid #7963c7; }
+    .ev-type-enrollmentDeadline { background: #fceef5; color: #9c2260; border-left: 5px solid #d6538c; font-weight: 700; }
+
+
+    .task-row { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 8px; background: #ffffff; }
+    .task-row.done { background: #f9f8f8; }
+    .task-checkbox { width: 26px; height: 26px; flex-shrink: 0; cursor: pointer; accent-color: var(--accent); }
+    .task-title { flex: 1; font-size: 1rem; }
+    .task-row.done .task-title { text-decoration: line-through; color: #9a9da3; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+    .form-control { width: 100%; min-height: 48px; padding: 10px 12px; font-size: 1rem; border: 1px solid var(--border-strong); border-radius: 8px; background: #ffffff; color: var(--text-main); }
+    .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240, 106, 106, 0.18); outline: none; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
+
+    .mail-preview { background: #f9f8f8; border: 1px solid #e3e0de; border-radius: 10px; padding: 14px; margin-top: 10px; font-size: 0.92rem; }
+    .mail-subject { font-weight: 700; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed #cfcbcb; color: var(--text-main); }
+    .mail-body { white-space: pre-wrap; color: #42464b; margin: 0; font-family: inherit; }
+
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border-color); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 60; box-shadow: 0 -1px 4px rgba(30, 31, 33, 0.05); }
+    .nav-item { border: none; background: none; padding: 8px 2px; min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6b6f76; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .nav-item.active { color: var(--accent-dark); background: #fff5f5; border-top: 3px solid var(--accent); }
+    .nav-icon { font-size: 1.35rem; line-height: 1; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(30, 31, 33, 0.55); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) { .modal-backdrop.open { align-items: center; padding: 16px; } }
+    .modal-sheet { background: #ffffff; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding: 20px 16px 32px; }
+    @media (min-width: 640px) { .modal-sheet { border-radius: 16px; padding: 24px; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .sub-tab-btn { flex: 1; min-height: 46px; border-radius: 999px; border: 1px solid var(--border-strong); background: #ffffff; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: var(--text-main); }
+    .sub-tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .helper-text { font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; }
+
+    .cal-wrap { background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
+    .cal-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .cal-title { font-size: 1.3rem; font-weight: 800; }
+    .cal-nav-btn { min-width: 52px; min-height: 48px; border-radius: 10px; border: 1px solid var(--border-strong); background: #ffffff; font-size: 1.1rem; font-weight: 800; cursor: pointer; color: var(--text-main); }
+    .cal-today-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--accent); background: #ffffff; color: var(--accent-dark); font-weight: 700; cursor: pointer; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--border-color); border-left: 1px solid var(--border-color); touch-action: pan-y; }
+    .cal-header-cell { text-align: center; font-weight: 700; padding: 6px 0; font-size: 0.8rem; border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background: #f9f8f8; color: var(--text-sub); }
+    .cal-cell { min-height: 112px; padding: 3px 2px; border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background: #ffffff; cursor: pointer; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .cal-cell.empty { background: #f9f8f8; cursor: default; }
+    .cal-cell:active { background: #fff5f5; }
+    .cal-date-num { align-self: center; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; font-size: 0.85rem; font-weight: 700; }
+    .cal-cell.sun .cal-date-num { color: #e5484d; }
+    .cal-cell.sat .cal-date-num { color: #4573d2; }
+    .cal-cell.today .cal-date-num { background: var(--accent); color: #ffffff; }
+    .cal-bar { font-size: 0.64rem; line-height: 1.25; padding: 2px 3px; text-align: left; border-radius: 4px; font-weight: 700; color: #ffffff; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-all; }
+    .bar-holiday { background: #fde8e8; color: #a11c15 !important; }
+    .bar-kyotsu { background: #0f766e; }
+    .bar-custom { background: #7c6f64; }
+    .cal-cell.hol .cal-date-num { color: #e5484d; }
+    .ev-type-holiday { background: #fde8e8; color: #a11c15; border-left: 5px solid #e5484d; }
+    .ev-type-kyotsu { background: #e6f4f1; color: #0f5f58; border-left: 5px solid #0f766e; font-weight: 700; }
+    .ev-type-custom { background: #f4f1ee; color: #4b4239; border-left: 5px solid #7c6f64; }
+    .cal-more { font-size: 0.66rem; color: #6b6f76; text-align: center; font-weight: 700; }
+    .bar-appStart { background: #3d9970; }
+    .bar-appEnd { background: #e5484d; }
+    .bar-feeDeadline { background: #e8930c; }
+    .bar-examDate { background: #4573d2; }
+    .bar-resultDate { background: #7963c7; }
+    .bar-enrollmentDeadline { background: #d6538c; }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .legend-chip { font-size: 0.78rem; font-weight: 700; color: #ffffff; padding: 3px 9px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="header-title">🎓 2027年度 大学受験サポート</h1>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-tab="top"><span class="nav-icon">⏰</span><span>トップ</span></button>
+    <button type="button" class="nav-item" data-tab="calendar"><span class="nav-icon">📅</span><span>カレンダー</span></button>
+    <button type="button" class="nav-item" data-tab="schools"><span class="nav-icon">🏫</span><span>志望校・手続き</span></button>
+    <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon">⚙️</span><span>設定・保存</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-sheet" id="modalContent"></div>
+  </div>
+
+  <script>
+    const INITIAL_MOMO_DATA = {
+      version: "1.5",
+      targetYear: "2027年度入試",
+      updatedAt: "2026-11-24T09:08:00.000Z",
+      schools: [
+        {
+          id: "rikkyo_tourism_2027",
+          note: "日程は、前に登録していた立教観光のデータ（ベネッセの2027年度入試情報と一致）からの引き継ぎです。立教は試験日が複数あるため、受ける日は要項で確認してください（このデータの試験日は経済学部と同じ2/12で登録）。",
+          university: "立教大学",
+          faculty: "観光学部",
+          examType: "一般選抜",
+          priority: "併願",
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-21", appEndType: "消印有効", feeDeadline: "2027-01-21", examDate: "2027-02-12", resultDate: "2027-02-20", enrollmentDeadline: "2027-03-01" },
+          links: { guidelineUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", applicationUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", scheduleUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/index.html", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_rikkyo_t1", title: "受ける試験日を要項で最終確認する（現在は2/12で登録中）", done: false },
+            { id: "t_rikkyo_t2", title: "ネット出願登録・選考料＋サービス利用料（計36,100円）支払い（1/21締切）", done: false },
+            { id: "t_rikkyo_t3", title: "必要書類を郵送する（1/21締切）", done: false }
+          ]
+        },
+{
+          id: "hosei_econ_2027",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。",
+          university: "法政大学",
+          faculty: "経済学部 現代ビジネス学科",
+          examType: "一般選抜（A方式Ⅰ）",
+          priority: "併願",
+          dates: { appStart: "2027-01-07", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-09", resultDate: "2027-02-19", enrollmentDeadline: "2027-02-25" },
+          links: { guidelineUrl: "https://nyushi.hosei.ac.jp/nyushi/seido/a/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3311/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
+          tasks: [
+            { id: "t_hosei3_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
+            { id: "t_hosei3_2", title: "調査書・出願書類の郵送（1/25締切）", done: false }
+          ]
+        },
+        {
+          id: "hosei_career_2027",
+          note: "日程は、ベネッセの2027年度入試情報と、法政大学「2027 入試ガイド」にもとづく日程情報で一致しました。T日程もあります：出願1/7〜1/15、試験2/5、発表2/16、手続締切2/19。",
+          university: "法政大学",
+          faculty: "キャリアデザイン学部 キャリアデザイン学科",
+          examType: "一般選抜（A方式）",
+          priority: "併願",
+          dates: { appStart: "2027-01-07", appEnd: "2027-02-03", appEndType: "消印有効", feeDeadline: "2027-02-03", examDate: "2027-02-16", resultDate: "2027-02-25", enrollmentDeadline: "2027-03-02" },
+          links: { guidelineUrl: "https://nyushi.hosei.ac.jp/nyushi/seido/a/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3311/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_hosei4_1", title: "ネット出願・受験料35,000円支払い（2/3締切）", done: false },
+            { id: "t_hosei4_2", title: "調査書・出願書類の郵送（2/3締切）", done: false }
+          ]
+        },
+{
+          id: "toyo_econ_2027",
+          note: "出願・発表・手続の日は、河合塾の2027年度情報と一致しました。試験日は2/10で登録済み（最終確認は要項・受験票で）。",
+          university: "東洋大学",
+          faculty: "経済学部 経済学科",
+          examType: "一般選抜（前期）",
+          priority: "併願",
+          dates: { appStart: "2027-01-04", appEnd: "2027-01-28", appEndType: "消印有効", feeDeadline: "2027-01-28", examDate: "2027-02-10", resultDate: "2027-02-20", enrollmentDeadline: "2027-02-26" },
+          links: { guidelineUrl: "https://www.toyo.ac.jp/nyushi/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3297/nyushi/keizai/", lastChecked: "2026-11-24" },
+          tasks: [
+            { id: "t_toyo_1", title: "ネット出願・受験料35,000円支払い（1/28締切）", done: false },
+            { id: "t_toyo_2", title: "調査書・出願書類の郵送（1/28締切）", done: false },
+            { id: "t_toyo_3", title: "【立教・明治不合格時のみ】2/26までに入学金250,000円でキープ検討", done: false }
+          ]
+        },
+{
+          id: "meiji_pol_2027",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。",
+          university: "明治大学",
+          faculty: "政治経済学部",
+          examType: "一般選抜（学部別）",
+          priority: "併願",
+          dates: { appStart: "2027-01-07", appEnd: "2027-01-21", appEndType: "消印有効", feeDeadline: "2027-01-21", examDate: "2027-02-11", resultDate: "2027-02-18", enrollmentDeadline: "2027-03-04" },
+          links: { guidelineUrl: "https://www.meiji.ac.jp/koho/guidebook/univ/guide2027_11admission.pdf", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3318/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
+          tasks: [
+            { id: "t_meiji_1", title: "ネット出願・受験料35,000円支払い（1/21締切）", done: false },
+            { id: "t_meiji_2", title: "調査書・出願書類の郵送（1/21締切）", done: false },
+            { id: "t_meiji_3", title: "【合格時・立教結果待ち】3/4までに入学金200,000円のみで延納手続き可能（第二次締切3/25）", done: false }
+          ]
+        },
+{
+          id: "chuo_econ_2027",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。学部別Ⅰは2/14、Ⅱは2/15で、このデータはⅡです。",
+          university: "中央大学",
+          faculty: "経済学部",
+          examType: "一般選抜（学部別Ⅱ）",
+          priority: "併願",
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-15", resultDate: "2027-02-25", enrollmentDeadline: "2027-03-04" },
+          links: { guidelineUrl: "https://www.chuo-u.ac.jp/connect/admission/exam/guide/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3275/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
+          tasks: [
+            { id: "t_chuo_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
+            { id: "t_chuo_2", title: "調査書・出願書類の郵送（1/25締切）", done: false },
+            { id: "t_chuo_3", title: "進学時：3/4までに入学手続金815,350円納入", done: false }
+          ]
+        },
+        {
+          id: "chuo_sho_2027",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。学部別選抜は学科で日程が分かれ、このデータはA（会計・国際マーケティング・フリーメジャー＝試験2/11）です。B（経営・金融・フリーメジャー）は試験2/13・発表2/24・手続締切3/3。5学部共通選抜（試験2/9）もあります。",
+          university: "中央大学",
+          faculty: "商学部",
+          examType: "一般選抜（学部別A）",
+          priority: "併願",
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-11", resultDate: "2027-02-22", enrollmentDeadline: "2027-03-02" },
+          links: { guidelineUrl: "https://www.chuo-u.ac.jp/connect/admission/exam/guide/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3275/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_chuo_sho_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
+            { id: "t_chuo_sho_2", title: "調査書・出願書類の郵送（1/25締切）", done: false }
+          ]
+        },
+{
+          id: "aoyama_econ_2027",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。",
+          university: "青山学院大学",
+          faculty: "経済学部",
+          examType: "一般選抜（個別学部日程）",
+          priority: "併願",
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-20", appEndType: "消印有効", feeDeadline: "2027-01-20", examDate: "2027-02-19", resultDate: "2027-02-27", enrollmentDeadline: "2027-03-05" },
+          links: { guidelineUrl: "https://www.aoyama.ac.jp/wp-content/uploads/2026/05/ad_exam2027_p149_20260507_k3w1A.pdf", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3231/nyushi/keizai/", lastChecked: "2026-11-24" },
+          tasks: [
+            { id: "t_aoyama_1", title: "ネット出願・受験料35,000円支払い（1/20締切・全校で最初）", done: false },
+            { id: "t_aoyama_2", title: "調査書・出願書類の郵送（1/20締切）", done: false },
+            { id: "t_aoyama_3", title: "進学時：3/5までに入学手続金714,100円納入", done: false }
+          ]
+        },
+        {
+          id: "meigaku_econ_2027",
+          note: "日程は、明治学院大学公式の入試情報とベネッセの2027年度入試情報で一致しました。A日程（募集人員が最多）は学科ごとに試験日が違い、国際経営2/4・発表2/17、経済2/6・発表2/18、経営2/7・発表2/18（出願期間と手続締切2/25は全学部日程と同じ）。出願はUCAROから登録します。",
+          university: "明治学院大学",
+          faculty: "経済学部",
+          examType: "一般選抜（全学部日程）",
+          priority: "併願",
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-20", appEndType: "消印有効", feeDeadline: "2027-01-20", examDate: "2027-02-01", resultDate: "2027-02-16", enrollmentDeadline: "2027-02-25" },
+          links: { guidelineUrl: "https://www.meijigakuin.ac.jp/admission/guidelines/guide_ippan/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3319/nyushi/keizai/", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_meigaku_1", title: "ネット出願（UCARO）・受験料35,000円支払い（1/20締切）", done: false },
+            { id: "t_meigaku_2", title: "調査書・出願書類の郵送（1/20締切・消印有効）", done: false }
+          ]
+        },
+        {
+          id: "komazawa_econ_2027",
+          note: "日程は、ベネッセの2027年度入試情報と大学公式の受験生サイト情報で一致しました。入学手続は分割納入で、1次締切2/25・2次締切3/5です（このデータの手続締切は1次の2/25）。2月T方式（学科別：商2/5、経済2/6・発表2/15、現代応用経済2/7・発表2/18）も出願期間は同じ1/5〜1/22です。",
+          university: "駒澤大学",
+          faculty: "経済学部",
+          examType: "一般選抜（全学部統一日程）",
+          priority: "併願",
+          dates: { appStart: "2027-01-05", appEnd: "2027-01-22", appEndType: "消印有効", feeDeadline: "2027-01-22", examDate: "2027-02-04", resultDate: "2027-02-12", enrollmentDeadline: "2027-02-25" },
+          links: { guidelineUrl: "https://think.komazawa-u.ac.jp/event/general/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3248/nyushi/keizai/", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_komazawa_1", title: "ネット出願・受験料35,000円支払い（1/22 15:00まで）", done: false },
+            { id: "t_komazawa_2", title: "調査書・出願書類の郵送（1/22締切・消印有効）", done: false }
+          ]
+        }
+      ]
+    };
+
+    const StorageRepository = {
+      STORAGE_KEY: "momo_exam_support_2027_v2",
+      loadData() {
+        try {
+          const raw = localStorage.getItem(this.STORAGE_KEY);
+          if (!raw) {
+            this.saveData(INITIAL_MOMO_DATA);
+            return JSON.parse(JSON.stringify(INITIAL_MOMO_DATA));
+          }
+          const parsed = JSON.parse(raw);
+          // 古いリンクの直し（立教の募集要項ページが変わったため）
+          (parsed.schools || []).forEach((sc) => {
+            const l = sc.links || {};
+            ["guidelineUrl", "applicationUrl"].forEach((k) => { if (l[k] === "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/index.html") l[k] = "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/"; });
+            if (l.scheduleUrl === "https://manabi.benesse.ne.jp/daigaku/school/3322/nyushi/gokaku-happyo/") l.scheduleUrl = "https://www.rikkyo.ac.jp/admissions/undergraduate/index.html";
+            if (sc.id === "rikkyo_econ_2027") {
+              if (sc.note && sc.note.indexOf("2/6・8・9・12・13の中から選ぶ形") >= 0) sc.note = "日程は、ベネッセの2027年度入試情報と一致しました。受ける試験日は2/12のみで登録しています（立教には試験日が複数あります。2/12に経済学部があるかは、出願前に要項で確認してください）。";
+              (sc.tasks || []).forEach((t) => { if (t.title === "受ける試験日を要項で最終確認する（現在は2/12で登録中）") t.title = "試験日は2/12で受験する（出願前に、要項で2/12に経済学部があるか確認する）"; });
+            }
+          });
+          return parsed;
+        } catch {
+          return JSON.parse(JSON.stringify(INITIAL_MOMO_DATA));
+        }
+      },
+      saveData(data) {
+        data.updatedAt = new Date().toISOString();
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+      }
+    };
+
+    const ExamLogic = {
+      EVENT_META: {
+        appStart: { label: "出願開始", icon: "🟢" },
+        appEnd: { label: "出願締切", icon: "🚨" },
+        feeDeadline: { label: "受験料振込期限", icon: "💴" },
+        examDate: { label: "試験日", icon: "✏️" },
+        resultDate: { label: "合格発表日", icon: "🌸" },
+        enrollmentDeadline: { label: "入学手続き締切", icon: "🏫" }
+      },
+      SHORT_LABEL: { appStart: "出願開始", appEnd: "出願締切", feeDeadline: "受験料", examDate: "試験", resultDate: "発表", enrollmentDeadline: "手続き締切" },
+      FIXED_EVENTS: [
+        { date: "2026-09-21", title: "敬老の日", kind: "holiday" }, { date: "2026-09-23", title: "秋分の日", kind: "holiday" },
+        { date: "2026-10-12", title: "スポーツの日", kind: "holiday" }, { date: "2026-11-03", title: "文化の日", kind: "holiday" },
+        { date: "2026-11-23", title: "勤労感謝の日", kind: "holiday" },
+        { date: "2027-01-01", title: "元日", kind: "holiday" }, { date: "2027-01-11", title: "成人の日", kind: "holiday" },
+        { date: "2027-02-11", title: "建国記念の日", kind: "holiday" }, { date: "2027-02-23", title: "天皇誕生日", kind: "holiday" },
+        { date: "2027-03-21", title: "春分の日", kind: "holiday" }, { date: "2027-03-22", title: "振替休日", kind: "holiday" },
+        { date: "2027-04-29", title: "昭和の日", kind: "holiday" }, { date: "2027-05-03", title: "憲法記念日", kind: "holiday" },
+        { date: "2027-05-04", title: "みどりの日", kind: "holiday" }, { date: "2027-05-05", title: "こどもの日", kind: "holiday" },
+        { date: "2027-01-16", title: "共通テスト（1日目）", kind: "kyotsu" }, { date: "2027-01-17", title: "共通テスト（2日目）", kind: "kyotsu" }
+      ],
+      parseLocalDate(dateStr) {
+        if (!dateStr) return null;
+        const [y, m, d] = dateStr.split("-").map(Number);
+        return (!y || !m || !d) ? null : new Date(y, m - 1, d);
+      },
+      todayStr() {
+        const n = new Date();
+        return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+      },
+      shortUniv(u) {
+        return String(u || "").replace("青山学院", "青学").replace("大学", "");
+      },
+      diffDaysFromToday(dateStr) {
+        const target = this.parseLocalDate(dateStr);
+        if (!target) return null;
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((target - today) / (1000 * 60 * 60 * 24));
+      },
+      formatDateJa(dateStr) {
+        const d = this.parseLocalDate(dateStr);
+        if (!d) return "未設定";
+        const weeks = ["日", "月", "火", "水", "木", "金", "土"];
+        return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${weeks[d.getDay()]}）`; }, getAllEvents(schools) { const events = []; schools.forEach((school) => { Object.keys(this.EVENT_META).forEach((key) => { const dateStr = school.dates?.[key]; if (!dateStr) return; if (key === "feeDeadline" && dateStr === school.dates?.appEnd) return; const meta = this.EVENT_META[key]; const extraNote = (key === "appEnd" && school.dates.appEndType) ? `（${school.dates.appEndType}）` : "";
+            events.push({
+              schoolId: school.id, university: school.university, faculty: school.faculty,
+              examType: school.examType, priority: school.priority, typeKey: key,
+              typeLabel: (key === "appEnd" && school.dates?.feeDeadline === school.dates?.appEnd) ? "出願締切・受験料" : meta.label, icon: meta.icon, date: dateStr, extraNote,
+              daysLeft: this.diffDaysFromToday(dateStr)
+            });
+          });
+        });
+        return events.sort((a, b) => a.date.localeCompare(b.date));
+      },
+      findExamConflicts(schools) {
+        const byDate = {};
+        schools.forEach((s) => {
+          const d = s.dates?.examDate;
+          if (!d) return;
+          if (!byDate[d]) byDate[d] = [];
+          byDate[d].push(s);
+        });
+        return Object.entries(byDate).filter(([, list]) => list.length >= 2).map(([date, list]) => ({ date, schools: list })).sort((a, b) => a.date.localeCompare(b.date));
+      }
+    };
+
+    const App = {
+      state: {
+        data: StorageRepository.loadData(),
+        activeTab: "top",
+        calendarMode: "month",
+        calendarMonth: new Date()
+      },
+      dstr(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; },
+      extrasMap() {
+        const map = {};
+        const add = (ds, o) => { (map[ds] = map[ds] || []).push(o); };
+        ExamLogic.FIXED_EVENTS.forEach((f) => add(f.date, { kind: f.kind, title: f.title }));
+        (this.state.data.customEvents || []).forEach((ev) => {
+          const st = ExamLogic.parseLocalDate(ev.date);
+          if (!st) return;
+          let en = ExamLogic.parseLocalDate(ev.endDate) || st;
+          if (en < st) en = st;
+          const d = new Date(st);
+          for (let i = 0; i < 366 && d <= en; i++) { add(this.dstr(d), { kind: "custom", title: ev.title, id: ev.id, ev }); d.setDate(d.getDate() + 1); }
+        });
+        return map;
+      },
+      initialMonth() {
+        const events = ExamLogic.getAllEvents(this.state.data.schools);
+        const next = events.find((e) => e.daysLeft !== null && e.daysLeft >= 0);
+        const base = next ? ExamLogic.parseLocalDate(next.date) : new Date();
+        return new Date(base.getFullYear(), base.getMonth(), 1);
+      },
+      shiftMonth(delta) {
+        const c = this.state.calendarMonth;
+        this.state.calendarMonth = new Date(c.getFullYear(), c.getMonth() + delta, 1);
+        this.render();
+      },
+      init() {
+        this.state.calendarMonth = this.initialMonth();
+        document.querySelectorAll(".nav-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            this.state.activeTab = btn.dataset.tab;
+            this.render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+        document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+          if (e.target.id === "modalBackdrop") this.closeModal();
+        });
+        this.render();
+      },
+      esc(s) {
+        return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      },
+      render() {
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === this.state.activeTab));
+        const main = document.getElementById("appMain");
+        if (this.state.activeTab === "top") main.innerHTML = this.renderTop();
+        else if (this.state.activeTab === "calendar") main.innerHTML = this.renderCalendar();
+        else if (this.state.activeTab === "schools") main.innerHTML = this.renderSchools();
+        else main.innerHTML = this.renderSettings();
+        this.bindEvents();
+      },
+      renderTop() {
+        const schools = this.state.data.schools;
+        const events = ExamLogic.getAllEvents(schools);
+        const conflicts = ExamLogic.findExamConflicts(schools);
+        const thisWeek = events.filter((e) => e.daysLeft !== null && e.daysLeft >= 0 && e.daysLeft <= 7);
+        const twoWeeks = events.filter((e) => e.daysLeft !== null && e.daysLeft >= 8 && e.daysLeft <= 14);
+        const nextDeadlines = events.filter((e) => e.daysLeft !== null && e.daysLeft >= 0 && ["appEnd", "feeDeadline", "enrollmentDeadline"].includes(e.typeKey)).slice(0, 4);
+
+        const cardItem = (ev, cls) => `
+          <div class="deadline-item" data-open="${this.esc(ev.schoolId)}">
+            <div class="deadline-top">
+              <span class="days-left ${cls}">${ev.daysLeft === 0 ? "本日！" : `あと ${ev.daysLeft} 日`}</span>
+              <span class="badge badge-priority-3">${ev.icon} ${this.esc(ev.typeLabel)}${this.esc(ev.extraNote)}</span>
+            </div>
+            <div style="font-size:1.1rem; font-weight:800;">${this.esc(ev.university)}${this.esc(ev.faculty)}</div>
+            <div style="font-size:0.95rem;">日付：<strong>${ExamLogic.formatDateJa(ev.date)}</strong></div>
+          </div>`;
+
+        const ttUrl = (localStorage.getItem("momo_timetree_url") || "").trim();
+        const ttBtn = `<a href="${this.esc(ttUrl || "https://timetreeapp.com/calendars/Dca9Fr9bDGUr")}" target="_blank" rel="noopener noreferrer" class="link-btn" style="display:block; text-align:center; margin-bottom:12px; background:#e6f4ea; color:#1d6b4f; border:1px solid #b7dfc3;">🌳 TimeTreeのカレンダーを開く</a>`;
+        return `
+          ${ttBtn}
+          <div class="card" style="background:#fffaf0; border-color:#f0dc9f;">📝 最終的には、各大学の公式の募集要項で確認してください。違うところは「編集」で直せます。</div>
+
+          ${conflicts.length ? `<div class="conflict-banner">⚠️ 試験日重複の注意：<br>${conflicts.map(c => `・${ExamLogic.formatDateJa(c.date)}：${c.schools.map(s => `${this.esc(s.university)}（${this.esc(s.faculty)}）`).join(" と ")}`).join("<br>")}</div>` : ""}
+
+          <section class="deadline-box this-week">
+            <h2 class="section-title" style="color:#d92d20;">🚨 今週の期限（今日〜7日以内）</h2>
+            ${thisWeek.length ? thisWeek.map(e => cardItem(e, "urgent")).join("") : `<p style="margin:0;font-weight:700;">今週（7日以内）の期限はありません。${nextDeadlines[0] ? `次の期限は ${ExamLogic.formatDateJa(nextDeadlines[0].date)}（${this.esc(nextDeadlines[0].university)} ${this.esc(nextDeadlines[0].typeLabel)}）です。` : ""}</p>`}
+          </section>
+
+          <section class="deadline-box two-weeks">
+            <h2 class="section-title" style="color:#8a5a00;">⏳ 2週間以内の期限（8日〜14日後）</h2>
+            ${twoWeeks.length ? twoWeeks.map(e => cardItem(e, "soon")).join("") : `<p style="margin:0;font-weight:700;">8日〜14日後の予定はありません。</p>`}
+          </section>
+
+          <section class="card">
+            <h2 class="section-title">📌 直近の主な締切スケジュール</h2>
+            ${nextDeadlines.map(e => cardItem(e, "soon")).join("")}
+          </section>
+
+          <section class="card">
+            <h2 class="section-title">🏫 志望校一覧（${schools.length}枠）</h2>
+            ${schools.map(s => {
+              const done = s.tasks.filter(t => t.done).length;
+              return `
+                <div class="deadline-item" data-open="${this.esc(s.id)}">
+                  <div class="deadline-top">
+                    <strong style="font-size:1.05rem;">${this.esc(s.university)} ${this.esc(s.faculty)}</strong>
+                    <span class="badge ${s.priority === "第一志望" ? "badge-priority-1" : "badge-priority-2"}">${this.esc(s.priority)}</span>
+                  </div>
+                  <div style="font-size:0.9rem; color:#4b5563;">手続き：<strong>${done}/${s.tasks.length}</strong> 完了 ／ 試験日：<strong>${ExamLogic.formatDateJa(s.dates?.examDate)}</strong></div>
+                </div>`;
+            }).join("")}
+          </section>`;
+      },
+      renderCalendar() {
+        const schools = this.state.data.schools;
+        const events = ExamLogic.getAllEvents(schools);
+        const modeTabs = `
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn ${this.state.calendarMode === "month" ? "active" : ""}" data-cal-mode="month">🗓️ 月カレンダー</button>
+            <button type="button" class="sub-tab-btn ${this.state.calendarMode === "list" ? "active" : ""}" data-cal-mode="list">📋 リストで見る</button>
+          </div>`;
+
+        if (this.state.calendarMode === "list") {
+          return `
+            <h2 class="section-title">📋 2027年度 受験スケジュール一覧</h2>
+            ${modeTabs}${events.map(ev => `
+              <div class="card ev-type-${ev.typeKey}" style="cursor:pointer; margin-bottom:10px;" data-open="${this.esc(ev.schoolId)}">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                  <strong>${ExamLogic.formatDateJa(ev.date)}</strong>
+                  <span class="badge badge-priority-2">${ev.daysLeft < 0 ? "終了" : ev.daysLeft === 0 ? "本日" : `あと${ev.daysLeft}日`}</span>
+                </div>
+                <div style="margin-top:4px;">${ev.icon} <strong>${this.esc(ev.typeLabel)}${this.esc(ev.extraNote)}</strong></div>
+                <div>${this.esc(ev.university)} ${this.esc(ev.faculty)}（${this.esc(ev.examType)}）</div>
+              </div>`).join("")}`;
+        }
+
+        const y = this.state.calendarMonth.getFullYear();
+        const m = this.state.calendarMonth.getMonth();
+        const monthKey = `${y}-${String(m + 1).padStart(2, "0")}`;
+        const startWeekday = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const todayStr = ExamLogic.todayStr();
+        const byDate = {};
+        events.forEach(ev => { (byDate[ev.date] = byDate[ev.date] || []).push(ev); });
+        const extraBy = this.extrasMap();
+
+        let cells = ["日", "月", "火", "水", "木", "金", "土"].map((w, i) => `<div class="cal-header-cell" style="color:${i === 0 ? "#e5484d" : i === 6 ? "#4573d2" : "#6b6f76"}">${w}</div>`).join("");
+        for (let i = 0; i < startWeekday; i++) cells += `<div class="cal-cell empty"></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${monthKey}-${String(d).padStart(2, "0")}`;
+          const wd = (startWeekday + d - 1) % 7;
+          const dayEvents = byDate[ds] || [];
+          const groups = [];
+          dayEvents.forEach(ev => {
+            const key = ev.university + "|" + ev.typeKey;
+            let g = groups.find(x => x.key === key);
+            if (!g) { g = { key, ev, n: 0 }; groups.push(g); }
+            g.n += 1;
+          });
+          const ex = extraBy[ds] || [];
+          const barList = [
+            ...ex.filter(x => x.kind === "holiday").map(x => `<div class="cal-bar bar-holiday">${this.esc(x.title)}</div>`),
+            ...ex.filter(x => x.kind === "kyotsu").map(x => `<div class="cal-bar bar-kyotsu">${this.esc(x.title.replace(/（.*）/, ""))}</div>`),
+            ...groups.map(g => `<div class="cal-bar bar-${g.ev.typeKey}">${this.esc(ExamLogic.shortUniv(g.ev.university))} ${ExamLogic.SHORT_LABEL[g.ev.typeKey]}${g.n > 1 ? " ×" + g.n : ""}</div>`),
+            ...ex.filter(x => x.kind === "custom").map(x => `<div class="cal-bar bar-custom">${this.esc(x.title)}</div>`)
+          ];
+          const bars = barList.slice(0, 4).join("");
+          const more = barList.length > 4 ? `<div class="cal-more">ほか${barList.length - 4}件</div>` : "";
+          const cls = [ds === todayStr ? "today" : "", wd === 0 ? "sun" : "", wd === 6 ? "sat" : "", ex.some(x => x.kind === "holiday") ? "hol" : ""].join(" ");
+          cells += `<div class="cal-cell ${cls}" data-day="${ds}" role="button" aria-label="${m + 1}月${d}日 予定${dayEvents.length + ex.length}件"><div class="cal-date-num">${d}</div>${bars}${more}</div>`;
+        }
+        const filled = startWeekday + daysInMonth;
+        for (let i = 0; i < (7 - (filled % 7)) % 7; i++) cells += `<div class="cal-cell empty"></div>`;
+
+        const monthCount = events.filter(ev => ev.date.startsWith(monthKey)).length + Object.keys(extraBy).filter(k => k.startsWith(monthKey)).reduce((n, k) => n + extraBy[k].filter(x => x.kind === "custom").length, 0);
+        const legend = Object.keys(ExamLogic.EVENT_META).map(k => `<span class="legend-chip bar-${k}">${ExamLogic.EVENT_META[k].icon} ${ExamLogic.EVENT_META[k].label}</span>`).join("") + `<span class="legend-chip bar-kyotsu">📝 共通テスト</span><span class="legend-chip bar-holiday">🎌 祝日</span><span class="legend-chip bar-custom">➕ 追加した予定</span>`;
+
+        return `
+          <h2 class="section-title">🗓️ 受験カレンダー</h2>
+          ${modeTabs}
+          <div class="cal-wrap">
+            <div class="cal-controls">
+              <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="前の月">◀</button>
+              <div style="text-align:center;">
+                <div class="cal-title">${y}年${m + 1}月</div>
+                <div class="helper-text" style="margin:0;">この月の予定：${monthCount}件</div>
+              </div>
+              <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="次の月">▶</button>
+            </div>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;"><button type="button" class="cal-today-btn" id="todayMonthBtn">今日の月にもどる</button><button type="button" class="cal-today-btn" id="addEventBtn" style="background:var(--accent); color:#ffffff;">＋ 予定を追加</button></div>
+            <div class="cal-grid" id="calSwipe">${cells}</div>
+            <div class="cal-legend">${legend}</div>
+            <div class="helper-text" style="margin-top:8px;">日付をタップすると、その日の予定が見られます。画面を左右になぞると月が変わります。</div>
+          </div>`;
+      },
+      renderSchools() {
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 class="section-title" style="margin:0;">🏫 志望校・募集要項・手続き</h2>
+            <button type="button" class="btn btn-primary" id="addSchoolBtn">＋ 追加</button>
+          </div>
+          ${this.state.data.schools.map(s => {
+            const done = s.tasks.filter(t => t.done).length;
+            const gUrl = s.links?.guidelineUrl?.trim();
+            const aUrl = s.links?.applicationUrl?.trim();
+            const sUrl = s.links?.scheduleUrl?.trim();
+            return `
+              <div class="card">
+                <div style="margin-bottom:6px;">
+                  <span class="badge ${s.priority === "第一志望" ? "badge-priority-1" : "badge-priority-2"}">${this.esc(s.priority)}</span>
+                  <span class="badge badge-priority-3">2027年度入試</span>
+                </div>
+                <h3 style="margin:0; font-size:1.25rem;">${this.esc(s.university)} ${this.esc(s.faculty)}</h3>
+                <div style="color:#4b5563; font-weight:700;">${this.esc(s.examType)}</div>
+                ${s.note ? `<div class="helper-text" style="margin-top:6px;">📝 ${this.esc(s.note)}</div>` : ""}
+                <div style="background:#f9f8f8; border-radius:10px; padding:10px; margin-top:10px; font-size:0.92rem;">
+                  <div>🚨 出願締切：<strong>${ExamLogic.formatDateJa(s.dates?.appEnd)}</strong>（${this.esc(s.dates?.appEndType || "消印有効")}）</div>
+                  <div>✏️ 試験日：<strong>${ExamLogic.formatDateJa(s.dates?.examDate)}</strong></div>
+                  <div>🌸 合格発表：<strong>${ExamLogic.formatDateJa(s.dates?.resultDate)}</strong> ／ 🏫 手続締切：<strong>${ExamLogic.formatDateJa(s.dates?.enrollmentDeadline)}</strong></div>
+                </div>
+                <div class="link-grid">
+                  <a href="${gUrl || "#"}" target="_blank" rel="noopener noreferrer" class="link-btn ${gUrl ? "" : "disabled"}">📖 募集要項${gUrl ? "" : "（未登録）"}</a>
+                  <a href="${aUrl || "#"}" target="_blank" rel="noopener noreferrer" class="link-btn ${aUrl ? "" : "disabled"}">💻 出願サイト${aUrl ? "" : "（未登録）"}</a>
+                  <a href="${sUrl || "#"}" target="_blank" rel="noopener noreferrer" class="link-btn ${sUrl ? "" : "disabled"}">📅 入試日程ページ${sUrl ? "" : "（未登録）"}</a>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:1px solid #e5e7eb; flex-wrap:wrap; gap:8px;">
+                  <strong style="color:#1d6b4f;">✅ 手続き：${done}/${s.tasks.length} 完了</strong>
+                  <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-primary" data-open="${this.esc(s.id)}">📋 手続き・詳細</button>
+                    <button type="button" class="btn btn-outline" data-edit="${this.esc(s.id)}">✏️ 編集</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join("")}`;
+      },
+      renderSettings() {
+        return `
+          <h2 class="section-title">⚙️ 設定・データの保存</h2>
+          <div class="card">
+            <h3 style="margin-top:0;">🌳 TimeTreeのリンク</h3>
+            <div class="helper-text" style="margin:0 0 8px;">TimeTreeのカレンダーのURLを貼ると、トップのボタンから開けます。この端末だけに保存されます。</div>
+            <input type="url" id="timetreeUrlInput" class="form-control" placeholder="https://timetreeapp.com/calendars/Dca9Fr9bDGUr" value="${this.esc(localStorage.getItem("momo_timetree_url") || "")}" />
+            <button type="button" class="btn btn-primary btn-block" id="saveTimetreeBtn" style="margin-top:8px;">💾 保存する</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">📤 JSONで書き出し・読み込み</h3>
+            <button type="button" class="btn btn-primary btn-block" id="exportJsonBtn" style="margin-bottom:12px;">💾 データをJSONで書き出す</button>
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="form-control" />
+          </div>`;
+      },
+      linkGridHtml(s) {
+        const gUrl = s.links?.guidelineUrl?.trim();
+        const aUrl = s.links?.applicationUrl?.trim();
+        const sUrl = s.links?.scheduleUrl?.trim();
+        return `
+          <div class="link-grid">
+            <a href="${this.esc(gUrl || "#")}" target="_blank" rel="noopener noreferrer" class="link-btn ${gUrl ? "" : "disabled"}">📖 募集要項${gUrl ? "" : "（未登録）"}</a>
+            <a href="${this.esc(aUrl || "#")}" target="_blank" rel="noopener noreferrer" class="link-btn ${aUrl ? "" : "disabled"}">💻 出願サイト${aUrl ? "" : "（未登録）"}</a>
+            <a href="${this.esc(sUrl || "#")}" target="_blank" rel="noopener noreferrer" class="link-btn ${sUrl ? "" : "disabled"}">📅 入試日程ページ${sUrl ? "" : "（未登録）"}</a>
+          </div>
+          <div class="helper-text" style="margin:6px 0 14px;">2027年度入試 ／ リンクを確認した日：${this.esc(s.links?.lastChecked || "未確認")}</div>`;
+      },
+      openDayModal(ds) {
+        const events = ExamLogic.getAllEvents(this.state.data.schools).filter((e) => e.date === ds);
+        const extras = this.extrasMap()[ds] || [];
+        const extrasHtml = extras.map((x) => x.kind === "custom" ? `
+            <div class="card ev-type-custom" style="margin-bottom:12px;">
+              <div style="font-size:1.1rem; font-weight:800;">➕ ${this.esc(x.title)}</div>
+              ${x.ev.note ? `<div style="margin-top:4px;">${this.esc(x.ev.note)}</div>` : ""}
+              ${x.ev.endDate && x.ev.endDate !== x.ev.date ? `<div style="font-size:0.9rem;">${ExamLogic.formatDateJa(x.ev.date)} 〜 ${ExamLogic.formatDateJa(x.ev.endDate)}</div>` : ""}
+              <div style="display:flex; gap:8px; margin-top:10px;"><button type="button" class="btn btn-outline" style="flex:1;" data-edit-event="${this.esc(x.id)}">✏️ 編集</button><button type="button" class="btn btn-danger" data-del-event="${this.esc(x.id)}">🗑️ 削除</button></div>
+            </div>` : `
+            <div class="card ev-type-${x.kind}" style="margin-bottom:12px;"><div style="font-size:1.1rem; font-weight:800;">${x.kind === "holiday" ? "🎌" : "📝"} ${this.esc(x.title)}</div></div>`).join("");
+        const dl = ExamLogic.diffDaysFromToday(ds);
+        const dlText = dl === null ? "" : dl < 0 ? "終了しました" : dl === 0 ? "今日です" : `あと ${dl} 日`;
+        const modal = document.getElementById("modalContent");
+        modal.innerHTML = `
+          <div class="modal-header">
+            <div>
+              <h2 style="margin:0; font-size:1.25rem;">📅 ${ExamLogic.formatDateJa(ds)}</h2>
+              <div style="color:#4b5563; font-weight:700;">${dlText}</div>
+            </div>
+            <button type="button" class="btn btn-neutral" id="closeModalBtn">✕ 閉じる</button>
+          </div>
+          ${extrasHtml}${events.length ? events.map((ev) => `
+            <div class="card ev-type-${ev.typeKey}" style="margin-bottom:12px;">
+              <div style="font-size:1.15rem; font-weight:800;">${ev.icon} ${this.esc(ev.typeLabel)}${this.esc(ev.extraNote)}</div>
+              <div style="margin-top:4px; font-weight:700;">${this.esc(ev.university)} ${this.esc(ev.faculty)}</div>
+              <div style="font-size:0.9rem;">${this.esc(ev.examType)}</div>
+              <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" data-day-open="${this.esc(ev.schoolId)}">📋 募集要項・手続きを見る</button>
+            </div>`).join("") : (extras.length ? "" : `<p style="font-weight:700;">この日の予定はありません。</p>`)}
+          <button type="button" class="btn btn-primary btn-block" id="addEventDayBtn" style="margin-top:8px;">＋ この日に予定を追加</button>`;
+        document.getElementById("modalBackdrop").classList.add("open");
+        document.getElementById("closeModalBtn").addEventListener("click", () => this.closeModal());
+        modal.querySelectorAll("[data-day-open]").forEach((btn) => btn.addEventListener("click", () => this.openDetailModal(btn.dataset.dayOpen)));
+        document.getElementById("addEventDayBtn").addEventListener("click", () => this.openEventModal(null, ds));
+        modal.querySelectorAll("[data-edit-event]").forEach((btn) => btn.addEventListener("click", () => this.openEventModal(btn.dataset.editEvent, ds)));
+        modal.querySelectorAll("[data-del-event]").forEach((btn) => btn.addEventListener("click", () => {
+          if (!confirm("この予定を削除しますか？")) return;
+          this.state.data.customEvents = (this.state.data.customEvents || []).filter((e) => e.id !== btn.dataset.delEvent);
+          StorageRepository.saveData(this.state.data);
+          this.openDayModal(ds);
+          this.render();
+        }));
+      },
+      openDetailModal(id) {
+        const s = this.state.data.schools.find(x => x.id === id);
+        if (!s) return;
+        const done = s.tasks.filter(t => t.done).length;
+        const modal = document.getElementById("modalContent");
+        modal.innerHTML = `
+          <div class="modal-header">
+            <div>
+              <h2 style="margin:0; font-size:1.25rem;">${this.esc(s.university)}${this.esc(s.faculty)}</h2>
+              <div style="color:#4b5563;">${this.esc(s.examType)}</div>
+            </div>
+            <button type="button" class="btn btn-neutral" id="closeModalBtn">✕ 閉じる</button>
+          </div>
+          ${this.linkGridHtml(s)}
+          ${s.note ? `<div class="helper-text" style="margin:-6px 0 14px;">📝 ${this.esc(s.note)}</div>` : ""}
+          <h3 style="margin:0 0 10px;">✅ 手続きチェックリスト（${done}/${s.tasks.length} 完了）</h3>
+          ${s.tasks.map(t => `
+            <div class="task-row ${t.done ? "done" : ""}">
+              <input type="checkbox" class="task-checkbox" data-toggle-task="${this.esc(t.id)}" ${t.done ? "checked" : ""} />
+              <span class="task-title">${this.esc(t.title)}</span>
+              <button type="button" class="btn btn-danger" style="min-height:40px; padding:6px 10px;" data-del-task="${this.esc(t.id)}">削除</button>
+            </div>`).join("")}
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <input type="text" id="newTaskInput" class="form-control" placeholder="新しい手続きを追加" />
+            <button type="button" class="btn btn-primary" id="addTaskBtn">＋ 追加</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:18px;">
+            <button type="button" class="btn btn-outline" style="flex:1;" id="modalEditBtn">✏️ 日程・URLを編集</button>
+            <button type="button" class="btn btn-danger" id="modalDelBtn">🗑️ 削除</button>
+          </div>`;
+        document.getElementById("modalBackdrop").classList.add("open");
+        document.getElementById("closeModalBtn").addEventListener("click", () => this.closeModal());
+        document.querySelectorAll("[data-toggle-task]").forEach(cb => cb.addEventListener("change", () => {
+          const t = s.tasks.find(x => x.id === cb.dataset.toggleTask);
+          if (t) { t.done = cb.checked; StorageRepository.saveData(this.state.data); this.openDetailModal(s.id); this.render(); }
+        }));
+        document.getElementById("addTaskBtn").addEventListener("click", () => {
+          const val = document.getElementById("newTaskInput").value.trim();
+          if (!val) return;
+          s.tasks.push({ id: "t_" + Date.now(), title: val, done: false });
+          StorageRepository.saveData(this.state.data);
+          this.openDetailModal(s.id);
+          this.render();
+        });
+        document.querySelectorAll("[data-del-task]").forEach(btn => btn.addEventListener("click", () => {
+          s.tasks = s.tasks.filter(x => x.id !== btn.dataset.delTask);
+          StorageRepository.saveData(this.state.data);
+          this.openDetailModal(s.id);
+          this.render();
+        }));
+        document.getElementById("modalEditBtn").addEventListener("click", () => this.openFormModal(s.id));
+        document.getElementById("modalDelBtn").addEventListener("click", () => {
+          if (!confirm(`「${s.university}${s.faculty}」を削除しますか？`)) return;
+          this.state.data.schools = this.state.data.schools.filter(x => x.id !== s.id);
+          StorageRepository.saveData(this.state.data);
+          this.closeModal();
+          this.render();
+        });
+      },
+      openFormModal(id = null) {
+        const isEdit = Boolean(id);
+        const s = isEdit ? this.state.data.schools.find(x => x.id === id) : {
+          id: "school_" + Date.now(), university: "", faculty: "", examType: "一般選抜", priority: "併願",
+          dates: { appStart: "", appEnd: "", appEndType: "消印有効", feeDeadline: "", examDate: "", resultDate: "", enrollmentDeadline: "" },
+          links: { guidelineUrl: "", applicationUrl: "", scheduleUrl: "", lastChecked: "2026-11-24" },
+          tasks: [{ id: "t_" + Date.now(), title: "高校へ調査書の発行を依頼する", done: false }]
+        };
+        const modal = document.getElementById("modalContent");
+        modal.innerHTML = `
+          <div class="modal-header">
+            <h2 style="margin:0;">${isEdit ? "✏️ 志望校の編集" : "＋ 志望校の追加"}</h2>
+            <button type="button" class="btn btn-neutral" id="closeModalBtn">✕ 閉じる</button>
+          </div>
+          <form id="schoolForm">
+            <div class="form-row-2">
+              <div class="form-group"><label class="form-label">大学名</label><input type="text" id="f_u" class="form-control" required value="${this.esc(s.university)}" /></div>
+              <div class="form-group"><label class="form-label">学部・学科</label><input type="text" id="f_f" class="form-control" required value="${this.esc(s.faculty)}" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label class="form-label">入試方式</label><input type="text" id="f_e" class="form-control" value="${this.esc(s.examType)}" /></div>
+              <div class="form-group"><label class="form-label">志望度</label>
+                <select id="f_p" class="form-control">
+                  ${["第一志望", "併願", "検討中"].map(p => `<option value="${p}" ${s.priority === p ? "selected" : ""}>${p}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label class="form-label">出願締切</label><input type="date" id="f_ae" class="form-control" value="${this.esc(s.dates?.appEnd || "")}" /></div>
+              <div class="form-group"><label class="form-label">締切扱い</label>
+                <select id="f_aet" class="form-control">
+                  <option value="消印有効" ${s.dates?.appEndType === "消印有効" ? "selected" : ""}>消印有効</option>
+                  <option value="必着" ${s.dates?.appEndType === "必着" ? "selected" : ""}>必着</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label class="form-label">試験日</label><input type="date" id="f_ex" class="form-control" value="${this.esc(s.dates?.examDate || "")}" /></div>
+              <div class="form-group"><label class="form-label">合格発表日</label><input type="date" id="f_rs" class="form-control" value="${this.esc(s.dates?.resultDate || "")}" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label class="form-label">受験料の振込期限</label><input type="date" id="f_fee" class="form-control" value="${this.esc(s.dates?.feeDeadline || "")}" /></div>
+              <div class="form-group"><label class="form-label">入学手続き締切</label><input type="date" id="f_en" class="form-control" value="${this.esc(s.dates?.enrollmentDeadline || "")}" /></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">出願開始日（分かれば）</label>
+              <input type="date" id="f_as" class="form-control" value="${this.esc(s.dates?.appStart || "")}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">📖 募集要項のURL</label>
+              <input type="url" id="f_gu" class="form-control" placeholder="https://" value="${this.esc(s.links?.guidelineUrl || "")}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">💻 出願サイトのURL</label>
+              <input type="url" id="f_au" class="form-control" placeholder="https://" value="${this.esc(s.links?.applicationUrl || "")}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">📅 入試日程ページのURL</label>
+              <input type="url" id="f_su" class="form-control" placeholder="https://" value="${this.esc(s.links?.scheduleUrl || "")}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">リンクを最後に確認した日</label>
+              <input type="date" id="f_lc" class="form-control" value="${this.esc(s.links?.lastChecked || "")}" />
+              <div class="helper-text">年度の古い募集要項を見ないよう、確認した日を残しておきます。</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">💾 保存する</button>
+          </form>`;
+        document.getElementById("modalBackdrop").classList.add("open");
+        document.getElementById("closeModalBtn").addEventListener("click", () => this.closeModal());
+        document.getElementById("schoolForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const v = (fieldId) => document.getElementById(fieldId).value.trim();
+          s.university = v("f_u");
+          s.faculty = v("f_f");
+          s.examType = v("f_e");
+          s.priority = document.getElementById("f_p").value;
+          s.dates = {
+            appStart: v("f_as"),
+            appEnd: v("f_ae"),
+            appEndType: document.getElementById("f_aet").value,
+            feeDeadline: v("f_fee"),
+            examDate: v("f_ex"),
+            resultDate: v("f_rs"),
+            enrollmentDeadline: v("f_en")
+          };
+          s.links = {
+            guidelineUrl: v("f_gu"),
+            applicationUrl: v("f_au"),
+            scheduleUrl: v("f_su"),
+            lastChecked: v("f_lc")
+          };
+          if (!isEdit) this.state.data.schools.push(s);
+          StorageRepository.saveData(this.state.data);
+          this.closeModal();
+          this.render();
+        });
+      },
+      openEventModal(id, defaultDate) {
+        const list = this.state.data.customEvents = this.state.data.customEvents || [];
+        const ev = id ? list.find((e) => e.id === id) : null;
+        const modal = document.getElementById("modalContent");
+        modal.innerHTML = `
+          <div class="modal-header">
+            <h2 style="margin:0; font-size:1.25rem;">${ev ? "✏️ 予定を編集" : "➕ 予定を追加"}</h2>
+            <button type="button" class="btn btn-neutral" id="closeModalBtn">✕ 閉じる</button>
+          </div>
+          <form id="eventForm">
+            <div style="margin-bottom:12px;"><label style="font-weight:700;">予定の名前</label><input type="text" id="ev_title" class="form-control" placeholder="例：立教 願書を郵便局へ" required value="${this.esc(ev ? ev.title : "")}" /></div>
+            <div style="margin-bottom:12px;"><label style="font-weight:700;">日付</label><input type="date" id="ev_date" class="form-control" required value="${this.esc(ev ? ev.date : defaultDate || ExamLogic.todayStr())}" /></div>
+            <div style="margin-bottom:12px;"><label style="font-weight:700;">終わりの日（何日か続くときだけ）</label><input type="date" id="ev_end" class="form-control" value="${this.esc(ev ? ev.endDate || "" : "")}" /></div>
+            <div style="margin-bottom:16px;"><label style="font-weight:700;">メモ（なくてもOK）</label><input type="text" id="ev_note" class="form-control" value="${this.esc(ev ? ev.note || "" : "")}" /></div>
+            <button type="submit" class="btn btn-primary btn-block">💾 保存する</button>
+          </form>`;
+        document.getElementById("modalBackdrop").classList.add("open");
+        document.getElementById("closeModalBtn").addEventListener("click", () => this.closeModal());
+        document.getElementById("eventForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const rec = {
+            id: ev ? ev.id : "ev_" + Date.now(),
+            title: document.getElementById("ev_title").value.trim(),
+            date: document.getElementById("ev_date").value,
+            endDate: document.getElementById("ev_end").value,
+            note: document.getElementById("ev_note").value.trim()
+          };
+          if (!rec.title || !rec.date) return;
+          if (ev) Object.assign(ev, rec); else list.push(rec);
+          StorageRepository.saveData(this.state.data);
+          this.closeModal();
+          const d = ExamLogic.parseLocalDate(rec.date);
+          this.state.calendarMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+          this.state.activeTab = "calendar";
+          this.render();
+        });
+      },
+      closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+        document.getElementById("modalContent").innerHTML = "";
+      },
+      bindEvents() {
+        const main = document.getElementById("appMain");
+        main.querySelectorAll("[data-open]").forEach((el) => {
+          el.addEventListener("click", () => this.openDetailModal(el.dataset.open));
+        });
+        main.querySelectorAll("[data-edit]").forEach((el) => {
+          el.addEventListener("click", () => this.openFormModal(el.dataset.edit));
+        });
+        const addBtn = document.getElementById("addSchoolBtn");
+        if (addBtn) addBtn.addEventListener("click", () => this.openFormModal());
+        main.querySelectorAll("[data-cal-mode]").forEach((el) => {
+          el.addEventListener("click", () => {
+            this.state.calendarMode = el.dataset.calMode;
+            this.render();
+          });
+        });
+        const prev = document.getElementById("prevMonthBtn");
+        const next = document.getElementById("nextMonthBtn");
+        if (prev) prev.addEventListener("click", () => {
+          const c = this.state.calendarMonth;
+          this.state.calendarMonth = new Date(c.getFullYear(), c.getMonth() - 1, 1);
+          this.render();
+        });
+        if (next) next.addEventListener("click", () => {
+          const c = this.state.calendarMonth;
+          this.state.calendarMonth = new Date(c.getFullYear(), c.getMonth() + 1, 1);
+          this.render();
+        });
+        main.querySelectorAll("[data-day]").forEach((el) => {
+          el.addEventListener("click", () => this.openDayModal(el.dataset.day));
+        });
+        const ttSave = document.getElementById("saveTimetreeBtn");
+        if (ttSave) ttSave.addEventListener("click", () => {
+          const v = document.getElementById("timetreeUrlInput").value.trim();
+          if (v && !/^https?:\/\//.test(v)) { alert("https:// から始まるURLを入れてください。"); return; }
+          localStorage.setItem("momo_timetree_url", v);
+          alert("保存しました。");
+        });
+        const addEvBtn = document.getElementById("addEventBtn");
+        if (addEvBtn) addEvBtn.addEventListener("click", () => {
+          const c = this.state.calendarMonth, n = new Date();
+          const same = c.getFullYear() === n.getFullYear() && c.getMonth() === n.getMonth();
+          this.openEventModal(null, same ? ExamLogic.todayStr() : this.dstr(new Date(c.getFullYear(), c.getMonth(), 1)));
+        });
+        const todayBtn = document.getElementById("todayMonthBtn");
+        if (todayBtn) todayBtn.addEventListener("click", () => {
+          const n = new Date();
+          this.state.calendarMonth = new Date(n.getFullYear(), n.getMonth(), 1);
+          this.render();
+        });
+        const swipe = document.getElementById("calSwipe");
+        if (swipe) {
+          let startX = null;
+          swipe.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+          swipe.addEventListener("touchend", (e) => {
+            if (startX === null) return;
+            const dx = e.changedTouches[0].clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 60) this.shiftMonth(dx < 0 ? 1 : -1);
+          });
+        }
+        const exportBtn = document.getElementById("exportJsonBtn");
+        if (exportBtn) exportBtn.addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(this.state.data, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "momo-exam-data.json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+        const importInput = document.getElementById("importJsonInput");
+        if (importInput) importInput.addEventListener("change", () => {
+          const file = importInput.files && importInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed || !Array.isArray(parsed.schools)) throw new Error("形式が違います");
+              if (!confirm("今のデータを、読み込んだデータで置き換えます。よろしいですか？")) return;
+              this.state.data = parsed;
+              StorageRepository.saveData(this.state.data);
+              this.render();
+              alert("読み込みました。");
+            } catch (err) {
+              alert("このファイルは読み込めませんでした。書き出したJSONファイルを選んでください。");
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+    };
+
+    App.init();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !document.getElementById("modalBackdrop").classList.contains("open")) App.render(); });
+  </script>
+</body>
+</html>
