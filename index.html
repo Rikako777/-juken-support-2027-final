@@ -207,7 +207,7 @@
 
   <script>
     const INITIAL_MOMO_DATA = {
-      version: "1.9",
+      version: "2.0",
       targetYear: "2027年度入試",
       updatedAt: "2026-11-24T09:08:00.000Z",
       schools: [
@@ -244,16 +244,16 @@
         },
         {
           id: "hosei_career_2027",
-          note: "日程は、ベネッセの2027年度入試情報と、法政大学「2027 入試ガイド」にもとづく日程情報で一致しました。T日程もあります：出願1/7〜1/15、試験2/5、発表2/16、手続締切2/19。",
+          note: "日程は、ベネッセの2027年度入試情報と、法政大学「2027 入試ガイド」にもとづく日程情報で一致しました。T日程（出願1/7〜1/15、試験2/5、発表2/16、手続締切2/19）で登録しています。A方式は試験2/16で、明治商（2/16）と重なるためT日程にしました。受験料などは要項で確認してください。",
           university: "法政大学",
           faculty: "キャリアデザイン学部 キャリアデザイン学科",
-          examType: "一般選抜（A方式）",
+          examType: "一般選抜（T日程）",
           priority: "併願",
-          dates: { appStart: "2027-01-07", appEnd: "2027-02-03", appEndType: "消印有効", feeDeadline: "2027-02-03", examDate: "2027-02-16", resultDate: "2027-02-25", enrollmentDeadline: "2027-03-02" },
+          dates: { appStart: "2027-01-07", appEnd: "2027-01-15", appEndType: "消印有効", feeDeadline: "2027-01-15", examDate: "2027-02-05", resultDate: "2027-02-16", enrollmentDeadline: "2027-02-19" },
           links: { guidelineUrl: "https://nyushi.hosei.ac.jp/nyushi/seido/a/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3311/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
           tasks: [
-            { id: "t_hosei4_1", title: "ネット出願・受験料35,000円支払い（2/3締切）", done: false },
-            { id: "t_hosei4_2", title: "調査書・出願書類の郵送（2/3締切）", done: false }
+            { id: "t_hosei4_1", title: "ネット出願・受験料35,000円支払い（1/15締切）", done: false },
+            { id: "t_hosei4_2", title: "調査書・出願書類の郵送（1/15締切）", done: false }
           ]
         },
 {
@@ -303,12 +303,12 @@
         },
         {
           id: "chuo_sho_2027",
-          note: "日程は、ベネッセの2027年度入試情報と一致しました。学部別選抜は学科で日程が分かれ、このデータはA（会計・国際マーケティング・フリーメジャー＝試験2/11）です。B（経営・金融・フリーメジャー）は試験2/13・発表2/24・手続締切3/3。5学部共通選抜（試験2/9）もあります。",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。学部別選抜は学科で日程が分かれ、このデータはB（経営・金融・フリーメジャー）です。A（会計・国際マーケティング・フリーメジャー）は試験2/11、5学部共通選抜は試験2/9です。明治政経（2/11）との重なりを避けるためBにしました。",
           university: "中央大学",
           faculty: "商学部",
-          examType: "一般選抜（学部別A）",
+          examType: "一般選抜（学部別B）",
           priority: "併願",
-          dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-11", resultDate: "2027-02-22", enrollmentDeadline: "2027-03-02" },
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-13", resultDate: "2027-02-24", enrollmentDeadline: "2027-03-03" },
           links: { guidelineUrl: "https://www.chuo-u.ac.jp/connect/admission/exam/guide/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3275/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
           tasks: [
             { id: "t_chuo_sho_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
