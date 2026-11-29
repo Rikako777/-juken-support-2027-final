@@ -207,21 +207,21 @@
 
   <script>
     const INITIAL_MOMO_DATA = {
-      version: "1.5",
+      version: "1.6",
       targetYear: "2027年度入試",
       updatedAt: "2026-11-24T09:08:00.000Z",
       schools: [
         {
           id: "rikkyo_tourism_2027",
-          note: "日程は、前に登録していた立教観光のデータ（ベネッセの2027年度入試情報と一致）からの引き継ぎです。立教は試験日が複数あるため、受ける日は要項で確認してください（このデータの試験日は経済学部と同じ2/12で登録）。",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。試験日は2/12で登録しています（経済学部も同じ2/12で、1つの試験日では1学部しか受けられません）。観光学部が2/12にあるかは、出願前に要項で確認してください。",
           university: "立教大学",
           faculty: "観光学部",
           examType: "一般選抜",
-          priority: "併願",
+          priority: "第一志望",
           dates: { appStart: "2027-01-06", appEnd: "2027-01-21", appEndType: "消印有効", feeDeadline: "2027-01-21", examDate: "2027-02-12", resultDate: "2027-02-20", enrollmentDeadline: "2027-03-01" },
           links: { guidelineUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", applicationUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", scheduleUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/index.html", lastChecked: "2026-11-30" },
           tasks: [
-            { id: "t_rikkyo_t1", title: "受ける試験日を要項で最終確認する（現在は2/12で登録中）", done: false },
+            { id: "t_rikkyo_t1", title: "試験日は2/12で受験する（出願前に、要項で2/12に観光学部があるか確認する）", done: false },
             { id: "t_rikkyo_t2", title: "ネット出願登録・選考料＋サービス利用料（計36,100円）支払い（1/21締切）", done: false },
             { id: "t_rikkyo_t3", title: "必要書類を郵送する（1/21締切）", done: false }
           ]
