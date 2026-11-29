@@ -181,6 +181,22 @@
     .bar-enrollmentDeadline { background: #d6538c; }
     .cal-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .legend-chip { font-size: 0.78rem; font-weight: 700; color: #ffffff; padding: 3px 9px; border-radius: 999px; }
+    #printArea { display: none; }
+    @media print {
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; color: #000; font-size: 11pt; }
+      #printArea h1 { font-size: 16pt; margin: 0 0 4px; }
+      #printArea h2 { font-size: 13pt; margin: 14px 0 6px; }
+      #printArea table { width: 100%; border-collapse: collapse; }
+      #printArea th, #printArea td { border: 1px solid #888; padding: 3px 5px; vertical-align: top; text-align: left; }
+      #printArea th { background: #eee; }
+      #printArea .pg { page-break-before: always; }
+      #printArea .mgrid td { height: 74px; width: 14.28%; font-size: 8.5pt; line-height: 1.25; padding: 2px; }
+      #printArea .mgrid td .dn { font-weight: 700; font-size: 10pt; }
+      #printArea .hol { color: #c00; } #printArea .kyo { font-weight: 700; }
+      #printArea .tk { margin: 2px 0; } #printArea .sm { font-size: 9pt; color: #333; word-break: break-all; }
+      @page { size: A4; margin: 12mm; }
+    }
   </style>
 </head>
 <body>
@@ -204,6 +220,8 @@
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-sheet" id="modalContent"></div>
   </div>
+
+  <div id="printArea"></div>
 
   <script>
     const INITIAL_MOMO_DATA = {
@@ -491,6 +509,45 @@
         });
         return map;
       },
+      printAll() {
+        const wk = ["日", "月", "火", "水", "木", "金", "土"];
+        const schools = this.state.data.schools;
+        const events = ExamLogic.getAllEvents(schools);
+        const extra = this.extrasMap();
+        const ky = ExamLogic.FIXED_EVENTS.filter((f) => f.kind === "kyotsu");
+        const rows = events.map((e) => ({ d: e.date, u: e.university + " " + e.faculty, t: e.typeLabel }))
+          .concat(ky.map((f) => ({ d: f.date, u: "共通テスト", t: f.title })))
+          .sort((a, b) => (a.d + a.u).localeCompare(b.d + b.u));
+        const md = (ds) => { const d = ExamLogic.parseLocalDate(ds); return `${d.getMonth() + 1}/${d.getDate()}（${wk[d.getDay()]}）`; };
+        const months = [...new Set(rows.map((r) => r.d.slice(0, 7)))].sort();
+        const byDate = {};
+        events.forEach((e) => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+        let h = `<h1>ももちゃん 2027年度 受験スケジュール</h1><div class="sm">印刷日：${ExamLogic.todayStr()}　※日程は公式の入試要項で最終確認</div>`;
+        h += `<h2>① 日程一覧</h2><table><tr><th>日付</th><th>大学・学部</th><th>内容</th></tr>${rows.map((r) => `<tr><td>${md(r.d)}</td><td>${this.esc(r.u)}</td><td>${this.esc(r.t)}</td></tr>`).join("")}</table>`;
+        months.forEach((mk) => {
+          const [y, m] = mk.split("-").map(Number);
+          const first = new Date(y, m - 1, 1), last = new Date(y, m, 0).getDate();
+          let cells = ""; let col = 0; let tr = "<tr>";
+          for (let i = 0; i < first.getDay(); i++) { tr += "<td></td>"; col++; }
+          for (let d = 1; d <= last; d++) {
+            const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+            const ex = extra[ds] || [];
+            const lines = [
+              ...ex.filter((x) => x.kind === "holiday").map((x) => `<div class="hol">${this.esc(x.title)}</div>`),
+              ...ex.filter((x) => x.kind === "kyotsu").map((x) => `<div class="kyo">${this.esc(x.title)}</div>`),
+              ...(byDate[ds] || []).map((e) => `<div>${this.esc(ExamLogic.shortUniv(e.university))} ${ExamLogic.SHORT_LABEL[e.typeKey]}</div>`),
+              ...ex.filter((x) => x.kind === "custom").map((x) => `<div>${this.esc(x.title)}</div>`)
+            ].join("");
+            tr += `<td><span class="dn ${ex.some((x) => x.kind === "holiday") ? "hol" : ""}">${d}</span>${lines}</td>`; col++;
+            if (col === 7) { cells += tr + "</tr>"; tr = "<tr>"; col = 0; }
+          }
+          if (col) { while (col < 7) { tr += "<td></td>"; col++; } cells += tr + "</tr>"; }
+          h += `<div class="pg"><h2>${y}年${m}月</h2><table class="mgrid"><tr>${wk.map((w) => `<th>${w}</th>`).join("")}</tr>${cells}</table></div>`;
+        });
+        h += `<div class="pg"><h2>② 志望校ごとの手続きチェックと募集要項</h2>${schools.map((s) => `<div style="margin-bottom:10px; page-break-inside:avoid;"><strong>${this.esc(s.university)} ${this.esc(s.faculty)}</strong>（${this.esc(s.priority || "")}／${this.esc(s.examType || "")}）${(s.tasks || []).map((t) => `<div class="tk">${t.done ? "☑" : "☐"} ${this.esc(t.title)}</div>`).join("")}${s.links && s.links.guidelineUrl ? `<div class="sm">募集要項：${this.esc(s.links.guidelineUrl)}</div>` : ""}</div>`).join("")}</div>`;
+        document.getElementById("printArea").innerHTML = h;
+        window.print();
+      },
       initialMonth() {
         const events = ExamLogic.getAllEvents(this.state.data.schools);
         const next = events.find((e) => e.daysLeft !== null && e.daysLeft >= 0);
@@ -660,7 +717,7 @@
               </div>
               <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="次の月">▶</button>
             </div>
-            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;"><button type="button" class="cal-today-btn" id="todayMonthBtn">今日の月にもどる</button><button type="button" class="cal-today-btn" id="addEventBtn" style="background:var(--accent); color:#ffffff;">＋ 予定を追加</button></div>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;"><button type="button" class="cal-today-btn" id="todayMonthBtn">今日の月にもどる</button><button type="button" class="cal-today-btn" data-print="1" style="background:#eef2ff; color:#3730a3;">🖨️ 印刷</button><button type="button" class="cal-today-btn" id="addEventBtn" style="background:var(--accent); color:#ffffff;">＋ 予定を追加</button></div>
             <div class="cal-grid" id="calSwipe">${cells}</div>
             <div class="cal-legend">${legend}</div>
             <div class="helper-text" style="margin-top:8px;">日付をタップすると、その日の予定が見られます。画面を左右になぞると月が変わります。</div>
@@ -714,6 +771,11 @@
             <div class="helper-text" style="margin:0 0 8px;">TimeTreeのカレンダーのURLを貼ると、トップのボタンから開けます。この端末だけに保存されます。</div>
             <input type="url" id="timetreeUrlInput" class="form-control" placeholder="https://timetreeapp.com/calendars/Dca9Fr9bDGUr" value="${this.esc(localStorage.getItem("momo_timetree_url") || "")}" />
             <button type="button" class="btn btn-primary btn-block" id="saveTimetreeBtn" style="margin-top:8px;">💾 保存する</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">🖨️ 印刷</h3>
+            <div class="helper-text" style="margin:0 0 8px;">日程一覧・月ごとのカレンダー・手続きチェックを、まとめて印刷できます（PDFで保存もできます）。</div>
+            <button type="button" class="btn btn-primary btn-block" data-print="1">🖨️ 印刷する</button>
           </div>
           <div class="card">
             <h3 style="margin-top:0;">📤 JSONで書き出し・読み込み</h3>
@@ -1004,6 +1066,7 @@
         main.querySelectorAll("[data-day]").forEach((el) => {
           el.addEventListener("click", () => this.openDayModal(el.dataset.day));
         });
+        document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => this.printAll()));
         const ttSave = document.getElementById("saveTimetreeBtn");
         if (ttSave) ttSave.addEventListener("click", () => {
           const v = document.getElementById("timetreeUrlInput").value.trim();
