@@ -214,7 +214,7 @@
     <button type="button" class="nav-item active" data-tab="top"><span class="nav-icon">⏰</span><span>トップ</span></button>
     <button type="button" class="nav-item" data-tab="calendar"><span class="nav-icon">📅</span><span>カレンダー</span></button>
     <button type="button" class="nav-item" data-tab="schools"><span class="nav-icon">🏫</span><span>志望校・手続き</span></button>
-    <button type="button" class="nav-item" data-tab="keep"><span class="nav-icon">💴</span><span>入学金</span></button>
+    <button type="button" class="nav-item" data-tab="keep"><span class="nav-icon">💴</span><span>学費・入学金</span></button>
     <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon">⚙️</span><span>設定・保存</span></button>
   </nav>
 
@@ -596,8 +596,49 @@
         meiji_com_2027: { hold: "入学金 200,000円（2025年度の資料）", rest: "学費は3/25までに納入（前年度の日付）。入学金そのものは延納できません", refund: "入学金は返金されません。延納手続の第一次で、入学金だけを先に納めます", status: "prev", note: "政経と同じ手続です。" },
         chuo_econ_2027: { hold: "入学申込金 240,000円（中央大学の2027年度の資料）", rest: "学費は延期期限の3/25までに納入（B手続）", refund: "入学申込金は理由に関わらず返金されません。手続完了後の辞退では、入学金を除く学費が返金されます", status: "official", note: "他大学を併願する場合の「入学手続の延期（B手続）」です。条件は要項で確認してください。" },
         chuo_sho_2027: { hold: "入学申込金 240,000円（中央大学の2027年度の資料）", rest: "学費は延期期限の3/25までに納入（B手続）", refund: "入学申込金は理由に関わらず返金されません。手続完了後の辞退では、入学金を除く学費が返金されます", status: "official", note: "経済と同じ手続です。" },
-        aoyama_econ_2027: { hold: "入学申込金（入学金と同額。金額は要項で確認）", rest: "学費等は、入学完了手続の3/16までに納入", refund: "入学金と前期の在籍基本料（6万円）は、辞退しても返金されません", status: "official", note: "正規合格者だけが、延納（入学申込手続）を使えます。補欠合格では延納できません。" },
-        komazawa_econ_2027: { hold: "1次手続：入学登録料 200,000円（2025年度の実績）", rest: "2次手続：入学登録料を除く学費等（アプリの記載では3/5）", refund: "2次手続を完了してから辞退すると、入学登録料を除く学費が返金されます", status: "prev", note: "入学登録料は、入学手続の完了後に入学金に充てられます。" }
+        aoyama_econ_2027: { hold: "入学申込金 80,000円（2027年度から入学金が20万円から8万円に下がる、と学費改定ページに記載）", rest: "学費等は、入学完了手続の3/16までに納入", refund: "入学金と前期の在籍基本料（6万円）は、辞退しても返金されません", status: "official", note: "正規合格者だけが、延納（入学申込手続）を使えます。補欠合格では延納できません。" },
+        komazawa_econ_2027: { hold: "1次手続：入学登録料 180,000円（旺文社パスナビの2027年度の数字。2025年度の公式は20万円）", rest: "2次手続：入学登録料を除く学費等（アプリの記載では3/5）", refund: "2次手続を完了してから辞退すると、入学登録料を除く学費が返金されます", status: "prev", note: "金額は要項で確認してください。入学登録料は、入学手続の完了後に入学金に充てられます。" }
+      },
+      TUITION: {
+        chuo_econ_2027: { y: [1375700, 1157700, 1180200, 1200200], extra: "", st: "official", note: "中央大学の公式ページ（2027年度入試 受験生用）。4年次の諸会費に学友会費・学員会費が含まれます。" },
+        chuo_sho_2027: { y: [1378700, 1160700, 1183200, 1203200], extra: "", st: "official", note: "中央大学の公式ページ（2027年度入試 受験生用）。4年次の諸会費に学友会費・学員会費が含まれます。" },
+        meiji_pol_2027: { y: [1386000, 1191000, 1191000, 1191000], extra: "校友会終身会費30,000円（4年次）", extraAmt: 30000, st: "est", note: "明治大学の2027年度学費表。表の列の読み取りに自信がないので、要項で確認してください。3年次・4年次は2年次と同額と仮定しています。" },
+        meiji_com_2027: { y: [1389000, 1194000, 1194000, 1194000], extra: "校友会終身会費30,000円（4年次）", extraAmt: 30000, st: "est", note: "明治大学の2027年度学費表。表の列の読み取りに自信がないので、要項で確認してください。3年次・4年次は2年次と同額と仮定しています。" },
+        toyo_econ_2027: { y: [1265000, 1015000, 1015000, 1015000], extra: "", st: "est", note: "初年度は2027年度予定の金額。2年目以降は、初年度から入学金25万円を引いた額と仮定しています（東洋大学の資料に2年目以降の記載なし）。" },
+        komazawa_econ_2027: { y: [1297000, 1117000, 1117000, 1117000], extra: "", st: "est", note: "旺文社パスナビの2027年度の数字（入学金18万円）。2年目以降は、初年度から入学金を引いた額と仮定しています。" },
+        hosei_econ_2027: { y: [1313000, 1073000, 1073000, 1073000], extra: "卒業生組織の会費30,000円（4年次）", extraAmt: 30000, st: "est", note: "2026年度入学者の金額（経済学部経済学科）をもとに計算。2027年度は上がる可能性があります。2年目以降は、入学金24万円を引いた額と仮定しています。" },
+        hosei_career_2027: { y: [1336000, 1096000, 1096000, 1096000], extra: "卒業生組織の会費30,000円（4年次）", extraAmt: 30000, st: "est", note: "2026年度入学者の金額をもとに計算。2027年度は上がる可能性があります。2年目以降は、入学金24万円を引いた額と仮定しています。" },
+        rikkyo_tourism_2027: { y: null, extra: "校友会終身会費50,000円（在籍4年目の春学期）", st: "none", note: "観光学部の金額を、まだ確認できていません。入学金は20万円（2年目以降はなし）。参考：立教の2026年度の初年度は、文系学部で約137万円〜159万円（入学金を含む）です。立教大学のポータル「RIKKYO PORTAL」の学費一覧で確認してください。" },
+        aoyama_econ_2027: { y: null, extra: "", st: "none", note: "2027年度の経済学部の金額を、まだ確認できていません。参考：2026年度の初年度は1,423,000円。2027年度からは、入学金が20万円から8万円に下がり、授業料が上がり（施設設備料を含む）、在籍基本料が年12万円になり、授業料は毎年1万円ずつ上がります。青学の「学部入学者学費等一覧（2027年度入学生用）」で確認してください。" }
+      },
+      renderTuition() {
+        const schools = this.state.data.schools;
+        const yen = (n) => n.toLocaleString("ja-JP") + "円";
+        const man = (n) => (Math.round(n / 1000) / 10).toLocaleString("ja-JP") + "万円";
+        const stLabel = { official: "✅ 公式の資料", est: "🧮 一部は仮定で計算", none: "❗ 未確認" };
+        const stColor = { official: "#e6f4ea", est: "#fff7e0", none: "#fdeaea" };
+        const rows = schools.filter((x) => this.TUITION[x.id]).map((sc) => {
+          const t = this.TUITION[sc.id];
+          const total = t.y ? t.y.reduce((a, b) => a + b, 0) + (t.extraAmt || 0) : null;
+          return { sc, t, total };
+        }).sort((a, b) => (a.total === null) - (b.total === null) || (a.total || 0) - (b.total || 0));
+        return `
+          <div class="card" style="background:#f4f8ff; border-color:#c9d9f2;">
+            <h3 style="margin:0 0 6px;">🎓 4年間の学費（目安）</h3>
+            <div>入学金・授業料・施設費・諸会費を合わせた、4年間の合計です。安い順に並べています。</div>
+            <div class="helper-text" style="margin-top:6px;">教科書代・実習費・留学費用などは入っていません。毎年少しずつ変わる大学もあるので、目安として見てください。</div>
+          </div>
+          ${rows.map(({ sc, t, total }) => `
+            <div class="card">
+              <div style="font-weight:800; font-size:1.1rem;">${this.esc(sc.university)} ${this.esc(sc.faculty)}</div>
+              ${total !== null ? `
+                <div style="margin-top:6px; font-size:1.4rem; font-weight:800;">4年間 約${man(total)}</div>
+                <div class="helper-text">${yen(total)}</div>
+                <div style="margin-top:6px; font-size:0.95rem;">1年目 ${yen(t.y[0])}（入学金を含む）<br>2年目 ${yen(t.y[1])}<br>3年目 ${yen(t.y[2])}<br>4年目 ${yen(t.y[3])}${t.extra ? `<br>＋ ${this.esc(t.extra)}` : ""}</div>
+              ` : `<div style="margin-top:6px; font-weight:700;">4年間の合計：確認できていません</div>`}
+              <div style="margin-top:6px; font-size:0.9rem;">${this.esc(t.note)}</div>
+              <div style="margin-top:8px;"><span style="display:inline-block; padding:3px 8px; border-radius:6px; font-size:0.85rem; font-weight:700; background:${stColor[t.st]};">${stLabel[t.st]}</span></div>
+            </div>`).join("")}`;
       },
       renderKeep() {
         const schools = this.state.data.schools;
@@ -606,7 +647,7 @@
         const stLabel = { official: "✅ 2027年度の公式情報", prev: "🕘 前年度の情報から", check: "❗ 要確認" };
         const stColor = { official: "#e6f4ea", prev: "#fff7e0", check: "#fdeaea" };
         const list = schools.filter((x) => this.KEEP_INFO[x.id]).sort((a, b) => (a.dates.enrollmentDeadline || "").localeCompare(b.dates.enrollmentDeadline || ""));
-        return `
+        return this.renderTuition() + `
           <div class="card" style="background:#fffaf0; border-color:#f0dc9f;">
             <h3 style="margin:0 0 6px;">💴 入学金・キープ</h3>
             <div>他の大学の発表を待ちたいとき、先に払う「入学金（入学申込金）」と、その期限をまとめました。手続締切の早い順です。</div>
