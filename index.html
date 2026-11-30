@@ -195,7 +195,8 @@
       #printArea .mgrid td .dn { font-weight: 700; font-size: 10pt; }
       #printArea .hol { color: #c00; } #printArea .kyo { font-weight: 700; }
       #printArea .tk { margin: 2px 0; } #printArea .sm { font-size: 9pt; color: #333; word-break: break-all; }
-      @page { size: A4; margin: 12mm; }
+      #printArea .mn table { font-size: 7.5pt; } #printArea .mn th, #printArea .mn td { font-size: 7.5pt; padding: 2px 3px; line-height: 1.3; } #printArea .mn td.n { white-space: nowrap; }
+      @page { size: A4; margin: 10mm; }
     }
   </style>
 </head>
@@ -510,6 +511,22 @@
         });
         return map;
       },
+      printMoney() {
+        const schools = this.state.data.schools;
+        const yen = (n) => n.toLocaleString("ja-JP");
+        const stTxt = { official: "公式", est: "仮定あり", none: "未確認" };
+        const rows = schools.filter((x) => this.TUITION[x.id]).map((sc) => {
+          const t = this.TUITION[sc.id];
+          const total = t.y ? t.y.reduce((a, b) => a + b, 0) + (t.extraAmt || 0) : null;
+          return { sc, t, total };
+        }).sort((a, b) => (a.total === null) - (b.total === null) || (a.total || 0) - (b.total || 0));
+        let h = `<div class="mn"><h1>ももちゃん 2027年度 大学の学費・入学金まとめ</h1><div class="sm">印刷日：${ExamLogic.todayStr()}　※各大学の公表資料をもとにした目安です。最終的な金額は、合格後の入学手続要項で確認してください。</div>`;
+        h += `<h2>① 4年間の学費（円）</h2><table><tr><th>大学・学部</th><th>1年目<br>(入学金含む)</th><th>2年目</th><th>3年目</th><th>4年目</th><th>その他</th><th>4年間の合計</th><th>確認状況</th></tr>${rows.map(({ sc, t, total }) => `<tr><td>${this.esc(sc.university)} ${this.esc(sc.faculty)}</td>${t.y ? t.y.map((v) => `<td class="n" style="text-align:right">${yen(v)}</td>`).join("") : "<td colspan=4>未確認</td>"}<td>${this.esc(t.extra || "")}</td><td class="n" style="text-align:right"><strong>${total !== null ? yen(total) : "-"}</strong></td><td>${stTxt[t.st]}</td></tr>`).join("")}</table>`;
+        h += `<div class="sm" style="margin-top:4px;">教科書代・実習費・留学費用などは含みません。「一部仮定で計算」は、2年目以降の金額が資料になく、初年度から入学金を引いた額が続くと仮定したものです（法政は2026年度入学者の金額、明治は表の列の読み取りが推定）。</div>`;
+        h += `<h2 style="margin-top:12px;">② 入学金（キープ）と手続きの期限</h2><table><tr><th>大学・学部</th><th>手続締切</th><th>先に払う金額</th><th>残りの学費</th><th>返金</th></tr>${schools.filter((x) => this.KEEP_INFO[x.id]).sort((a, b) => (a.dates.enrollmentDeadline || "").localeCompare(b.dates.enrollmentDeadline || "")).map((sc) => { const k = this.KEEP_INFO[sc.id]; return `<tr><td>${this.esc(sc.university)} ${this.esc(sc.faculty)}</td><td>${ExamLogic.formatDateJa(sc.dates.enrollmentDeadline)}</td><td>${this.esc(k.hold)}</td><td>${this.esc(k.rest)}</td><td>${this.esc(k.refund)}</td></tr>`; }).join("")}</table><div class="sm" style="margin-top:4px;">第一志望は立教大学観光学部（合格発表 2/20）。入学金は、払ったあとに入学しなくても返金されないのが一般的です。</div></div>`;
+        document.getElementById("printArea").innerHTML = h;
+        window.print();
+      },
       printAll() {
         const wk = ["日", "月", "火", "水", "木", "金", "土"];
         const schools = this.state.data.schools;
@@ -627,6 +644,7 @@
             <h3 style="margin:0 0 6px;">🎓 4年間の学費（目安）</h3>
             <div>入学金・授業料・施設費・諸会費を合わせた、4年間の合計です。安い順に並べています。</div>
             <div class="helper-text" style="margin-top:6px;">教科書代・実習費・留学費用などは入っていません。毎年少しずつ変わる大学もあるので、目安として見てください。</div>
+            <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" data-print-money="1">🖨️ 学費・入学金のページを印刷する</button>
           </div>
           ${rows.map(({ sc, t, total }) => `
             <div class="card">
@@ -1154,6 +1172,7 @@
           el.addEventListener("click", () => this.openDayModal(el.dataset.day));
         });
         document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => this.printAll()));
+        document.querySelectorAll("[data-print-money]").forEach((b) => b.addEventListener("click", () => this.printMoney()));
         const ttSave = document.getElementById("saveTimetreeBtn");
         if (ttSave) ttSave.addEventListener("click", () => {
           const v = document.getElementById("timetreeUrlInput").value.trim();
