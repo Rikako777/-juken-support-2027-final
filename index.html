@@ -227,83 +227,10 @@
 
   <script>
     const INITIAL_MOMO_DATA = {
-      version: "2.1",
+      version: "2.2",
       targetYear: "2027年度入試",
       updatedAt: "2026-11-24T09:08:00.000Z",
       schools: [
-        {
-          id: "meijigakuin_soc_2027",
-          note: "日程は、ベネッセ・河合塾の2027年度入試情報と一致しました。A日程（3教科型）で、試験2/3・発表2/17です。出願は1/6〜1/20（振込期限・消印有効）。",
-          university: "明治学院大学",
-          faculty: "社会学部 社会学科",
-          examType: "一般入学試験（A日程）",
-          priority: "併願",
-          dates: { appStart: "2027-01-06", appEnd: "2027-01-20", appEndType: "消印有効", feeDeadline: "2027-01-20", examDate: "2027-02-03", resultDate: "2027-02-17", enrollmentDeadline: "2027-02-25" },
-          links: { guidelineUrl: "https://www.meijigakuin.ac.jp/admission/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3319/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
-          tasks: [
-            { id: "t_mg_1", title: "ネット出願・受験料の支払い（1/20締切・金額は要項で確認）", done: false },
-            { id: "t_mg_2", title: "調査書・出願書類の郵送（1/20締切・消印有効）", done: false },
-            { id: "t_mg_3", title: "合格時：2/25までに入学手続（延納の制度があるか、要項で確認）", done: false }
-          ]
-        },
-        {
-          id: "komazawa_econ_2027",
-          note: "日程は、ベネッセの2027年度入試情報で確認しました。2月T方式（学科別）の経済学科で、試験2/6・発表2/15です。出願期間は1/5〜1/22。入学手続は分割納入で、1次締切2/25・2次締切3/5です（このデータの手続締切は1次の2/25）。",
-          university: "駒澤大学",
-          faculty: "経済学部",
-          examType: "一般選抜（2月T方式）",
-          priority: "併願",
-          dates: { appStart: "2027-01-05", appEnd: "2027-01-22", appEndType: "消印有効", feeDeadline: "2027-01-22", examDate: "2027-02-06", resultDate: "2027-02-15", enrollmentDeadline: "2027-02-25" },
-          links: { guidelineUrl: "https://think.komazawa-u.ac.jp/event/general/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3248/nyushi/keizai/", lastChecked: "2026-11-30" },
-          tasks: [
-            { id: "t_komazawa_1", title: "ネット出願・受験料35,000円支払い（1/22 15:00まで）", done: false },
-            { id: "t_komazawa_2", title: "調査書・出願書類の郵送（1/22締切・消印有効）", done: false }
-          ]
-        },
-        {
-          id: "toyo_econ_2027",
-          note: "出願・発表・手続の日は、河合塾の2027年度情報と一致しました。前期の3教科型は、2/8・2/10・2/11から試験日を選べます。2/8で登録しています（最終確認は要項・受験票で）。",
-          university: "東洋大学",
-          faculty: "経済学部 経済学科",
-          examType: "一般選抜（前期）",
-          priority: "併願",
-          dates: { appStart: "2027-01-04", appEnd: "2027-01-28", appEndType: "消印有効", feeDeadline: "2027-01-28", examDate: "2027-02-08", resultDate: "2027-02-20", enrollmentDeadline: "2027-02-26" },
-          links: { guidelineUrl: "https://www.toyo.ac.jp/nyushi/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3297/nyushi/keizai/", lastChecked: "2026-11-24" },
-          tasks: [
-            { id: "t_toyo_1", title: "ネット出願・受験料35,000円支払い（1/28締切）", done: false },
-            { id: "t_toyo_2", title: "調査書・出願書類の郵送（1/28締切）", done: false },
-            { id: "t_toyo_3", title: "【立教・明治不合格時のみ】2/26までに入学金250,000円でキープ検討", done: false }
-          ]
-        },
-        {
-          id: "hosei_econ_2027",
-          note: "日程は、ベネッセの2027年度入試情報と一致しました。",
-          university: "法政大学",
-          faculty: "経済学部 現代ビジネス学科",
-          examType: "一般選抜（A方式Ⅰ）",
-          priority: "併願",
-          dates: { appStart: "2027-01-07", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-09", resultDate: "2027-02-19", enrollmentDeadline: "2027-02-25" },
-          links: { guidelineUrl: "https://nyushi.hosei.ac.jp/nyushi/seido/a/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3311/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
-          tasks: [
-            { id: "t_hosei3_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
-            { id: "t_hosei3_2", title: "調査書・出願書類の郵送（1/25締切）", done: false }
-          ]
-        },
-        {
-          id: "meiji_pol_2027",
-          note: "日程は、ベネッセの2027年度入試情報と一致しました。",
-          university: "明治大学",
-          faculty: "政治経済学部 経済学科",
-          examType: "一般選抜（学部別）",
-          priority: "併願",
-          dates: { appStart: "2027-01-07", appEnd: "2027-01-21", appEndType: "消印有効", feeDeadline: "2027-01-21", examDate: "2027-02-11", resultDate: "2027-02-18", enrollmentDeadline: "2027-03-04" },
-          links: { guidelineUrl: "https://www.meiji.ac.jp/koho/guidebook/univ/guide2027_11admission.pdf", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3318/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
-          tasks: [
-            { id: "t_meiji_1", title: "ネット出願・受験料35,000円支払い（1/21締切）", done: false },
-            { id: "t_meiji_2", title: "調査書・出願書類の郵送（1/21締切）", done: false },
-            { id: "t_meiji_3", title: "【合格時・立教結果待ち】3/4までに入学金200,000円のみで延納手続き可能（第二次締切3/25）", done: false }
-          ]
-        },
         {
           id: "rikkyo_tourism_2027",
           note: "日程は、ベネッセの2027年度入試情報と一致しました。試験日は2/12で登録しています。立教には試験日が複数あるため、観光学部が2/12にあるかは、出願前に要項で確認してください。",
@@ -322,17 +249,18 @@
           ]
         },
         {
-          id: "chuo_sho_2027",
-          note: "試験日は、ご指定の2/16で登録しています。ただし、中央大学が公表している日程では、商学部は学部別A=2/11、B=2/13で、2/16は総合政策学部です。出願前に、受ける日を要項と受験票で必ず確認してください。発表・手続締切はB（発表2/24、手続3/3）のままです。",
-          university: "中央大学",
-          faculty: "商学部 商学科",
-          examType: "一般選抜（学部別B）",
-          priority: "併願",
-          dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-16", resultDate: "2027-02-24", enrollmentDeadline: "2027-03-03" },
-          links: { guidelineUrl: "https://www.chuo-u.ac.jp/connect/admission/exam/guide/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3275/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
+          id: "meiji_pol_2027",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。",
+          university: "明治大学",
+          faculty: "政治経済学部 経済学科",
+          examType: "一般選抜（学部別）",
+          priority: "第2志望",
+          dates: { appStart: "2027-01-07", appEnd: "2027-01-21", appEndType: "消印有効", feeDeadline: "2027-01-21", examDate: "2027-02-11", resultDate: "2027-02-18", enrollmentDeadline: "2027-03-04" },
+          links: { guidelineUrl: "https://www.meiji.ac.jp/koho/guidebook/univ/guide2027_11admission.pdf", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3318/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
           tasks: [
-            { id: "t_chuo_sho_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
-            { id: "t_chuo_sho_2", title: "調査書・出願書類の郵送（1/25締切）", done: false }
+            { id: "t_meiji_1", title: "ネット出願・受験料35,000円支払い（1/21締切）", done: false },
+            { id: "t_meiji_2", title: "調査書・出願書類の郵送（1/21締切）", done: false },
+            { id: "t_meiji_3", title: "【合格時・立教結果待ち】3/4までに入学金200,000円のみで延納手続き可能（第二次締切3/25）", done: false }
           ]
         },
         {
@@ -341,7 +269,7 @@
           university: "中央大学",
           faculty: "経済学部 経済学科",
           examType: "一般選抜（学部別Ⅰ）",
-          priority: "併願",
+          priority: "第3志望",
           dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-14", resultDate: "2027-02-25", enrollmentDeadline: "2027-03-04" },
           links: { guidelineUrl: "https://www.chuo-u.ac.jp/connect/admission/exam/guide/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3275/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
           tasks: [
@@ -356,7 +284,7 @@
           university: "中央大学",
           faculty: "経済学部 社会経済学科",
           examType: "一般選抜（学部別Ⅱ）",
-          priority: "併願",
+          priority: "第3志望",
           dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-15", resultDate: "2027-02-25", enrollmentDeadline: "2027-03-04" },
           links: { guidelineUrl: "https://www.chuo-u.ac.jp/connect/admission/exam/guide/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3275/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
           tasks: [
@@ -366,18 +294,90 @@
           ]
         },
         {
+          id: "chuo_sho_2027",
+          note: "試験日は、ご指定の2/16で登録しています。ただし、中央大学が公表している日程では、商学部は学部別A=2/11、B=2/13で、2/16は総合政策学部です。出願前に、受ける日を要項と受験票で必ず確認してください。発表・手続締切はB（発表2/24、手続3/3）のままです。",
+          university: "中央大学",
+          faculty: "商学部 商学科",
+          examType: "一般選抜（学部別B）",
+          priority: "第3志望",
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-16", resultDate: "2027-02-24", enrollmentDeadline: "2027-03-03" },
+          links: { guidelineUrl: "https://www.chuo-u.ac.jp/connect/admission/exam/guide/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3275/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_chuo_sho_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
+            { id: "t_chuo_sho_2", title: "調査書・出願書類の郵送（1/25締切）", done: false }
+          ]
+        },
+        {
           id: "aoyama_econ_2027",
           note: "日程は、ベネッセの2027年度入試情報と一致しました。",
           university: "青山学院大学",
           faculty: "経済学部 経済学科",
           examType: "一般選抜（個別学部日程）",
-          priority: "併願",
+          priority: "第4志望",
           dates: { appStart: "2027-01-06", appEnd: "2027-01-20", appEndType: "消印有効", feeDeadline: "2027-01-20", examDate: "2027-02-19", resultDate: "2027-02-27", enrollmentDeadline: "2027-03-05" },
           links: { guidelineUrl: "https://www.aoyama.ac.jp/wp-content/uploads/2026/05/ad_exam2027_p149_20260507_k3w1A.pdf", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3231/nyushi/keizai/", lastChecked: "2026-11-24" },
           tasks: [
             { id: "t_aoyama_1", title: "ネット出願・受験料35,000円支払い（1/20締切・全校で最初）", done: false },
             { id: "t_aoyama_2", title: "調査書・出願書類の郵送（1/20締切）", done: false },
             { id: "t_aoyama_3", title: "進学時：3/5までに入学手続金714,100円納入", done: false }
+          ]
+        },
+        {
+          id: "hosei_econ_2027",
+          note: "日程は、ベネッセの2027年度入試情報と一致しました。",
+          university: "法政大学",
+          faculty: "経済学部 現代ビジネス学科",
+          examType: "一般選抜（A方式Ⅰ）",
+          priority: "第5志望",
+          dates: { appStart: "2027-01-07", appEnd: "2027-01-25", appEndType: "消印有効", feeDeadline: "2027-01-25", examDate: "2027-02-09", resultDate: "2027-02-19", enrollmentDeadline: "2027-02-25" },
+          links: { guidelineUrl: "https://nyushi.hosei.ac.jp/nyushi/seido/a/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3311/nyushi/gokaku-happyo/", lastChecked: "2026-11-24" },
+          tasks: [
+            { id: "t_hosei3_1", title: "ネット出願・受験料35,000円支払い（1/25締切）", done: false },
+            { id: "t_hosei3_2", title: "調査書・出願書類の郵送（1/25締切）", done: false }
+          ]
+        },
+        {
+          id: "toyo_econ_2027",
+          note: "出願・発表・手続の日は、河合塾の2027年度情報と一致しました。前期の3教科型は、2/8・2/10・2/11から試験日を選べます。2/8で登録しています（最終確認は要項・受験票で）。",
+          university: "東洋大学",
+          faculty: "経済学部 経済学科",
+          examType: "一般選抜（前期）",
+          priority: "第6志望",
+          dates: { appStart: "2027-01-04", appEnd: "2027-01-28", appEndType: "消印有効", feeDeadline: "2027-01-28", examDate: "2027-02-08", resultDate: "2027-02-20", enrollmentDeadline: "2027-02-26" },
+          links: { guidelineUrl: "https://www.toyo.ac.jp/nyushi/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3297/nyushi/keizai/", lastChecked: "2026-11-24" },
+          tasks: [
+            { id: "t_toyo_1", title: "ネット出願・受験料35,000円支払い（1/28締切）", done: false },
+            { id: "t_toyo_2", title: "調査書・出願書類の郵送（1/28締切）", done: false },
+            { id: "t_toyo_3", title: "【立教・明治不合格時のみ】2/26までに入学金250,000円でキープ検討", done: false }
+          ]
+        },
+        {
+          id: "meijigakuin_soc_2027",
+          note: "日程は、ベネッセ・河合塾の2027年度入試情報と一致しました。A日程（3教科型）で、試験2/3・発表2/17です。出願は1/6〜1/20（振込期限・消印有効）。",
+          university: "明治学院大学",
+          faculty: "社会学部 社会学科",
+          examType: "一般入学試験（A日程）",
+          priority: "第7志望",
+          dates: { appStart: "2027-01-06", appEnd: "2027-01-20", appEndType: "消印有効", feeDeadline: "2027-01-20", examDate: "2027-02-03", resultDate: "2027-02-17", enrollmentDeadline: "2027-02-25" },
+          links: { guidelineUrl: "https://www.meijigakuin.ac.jp/admission/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3319/nyushi/gokaku-happyo/", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_mg_1", title: "ネット出願・受験料の支払い（1/20締切・金額は要項で確認）", done: false },
+            { id: "t_mg_2", title: "調査書・出願書類の郵送（1/20締切・消印有効）", done: false },
+            { id: "t_mg_3", title: "合格時：2/25までに入学手続（延納の制度があるか、要項で確認）", done: false }
+          ]
+        },
+        {
+          id: "komazawa_econ_2027",
+          note: "日程は、ベネッセの2027年度入試情報で確認しました。2月T方式（学科別）の経済学科で、試験2/6・発表2/15です。出願期間は1/5〜1/22。入学手続は分割納入で、1次締切2/25・2次締切3/5です（このデータの手続締切は1次の2/25）。",
+          university: "駒澤大学",
+          faculty: "経済学部",
+          examType: "一般選抜（2月T方式）",
+          priority: "第8志望",
+          dates: { appStart: "2027-01-05", appEnd: "2027-01-22", appEndType: "消印有効", feeDeadline: "2027-01-22", examDate: "2027-02-06", resultDate: "2027-02-15", enrollmentDeadline: "2027-02-25" },
+          links: { guidelineUrl: "https://think.komazawa-u.ac.jp/event/general/", applicationUrl: "", scheduleUrl: "https://manabi.benesse.ne.jp/daigaku/school/3248/nyushi/keizai/", lastChecked: "2026-11-30" },
+          tasks: [
+            { id: "t_komazawa_1", title: "ネット出願・受験料35,000円支払い（1/22 15:00まで）", done: false },
+            { id: "t_komazawa_2", title: "調査書・出願書類の郵送（1/22締切・消印有効）", done: false }
           ]
         }
       ]
@@ -1029,7 +1029,7 @@
               <div class="form-group"><label class="form-label">入試方式</label><input type="text" id="f_e" class="form-control" value="${this.esc(s.examType)}" /></div>
               <div class="form-group"><label class="form-label">志望度</label>
                 <select id="f_p" class="form-control">
-                  ${["第一志望", "併願", "検討中"].map(p => `<option value="${p}" ${s.priority === p ? "selected" : ""}>${p}</option>`).join("")}
+                  ${["第一志望", "第2志望", "第3志望", "第4志望", "第5志望", "第6志望", "第7志望", "第8志望", "第9志望", "第10志望", "併願", "検討中"].map(p => `<option value="${p}" ${s.priority === p ? "selected" : ""}>${p}</option>`).join("")}
                 </select>
               </div>
             </div>
