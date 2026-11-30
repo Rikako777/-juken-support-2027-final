@@ -564,7 +564,7 @@
           if (col) { while (col < 7) { tr += "<td></td>"; col++; } cells += tr + "</tr>"; }
           h += `<div class="pg"><h2>${y}年${m}月</h2><table class="mgrid"><tr>${wk.map((w) => `<th>${w}</th>`).join("")}</tr>${cells}</table></div>`;
         });
-        if (mode !== "calendar") h += `<div class="${mode === "schools" ? "" : "pg"}"><h2>${mode === "schools" ? "志望校ごとの手続きチェックと募集要項" : "② 志望校ごとの手続きチェックと募集要項"}</h2>${schools.map((s) => `<div style="margin-bottom:10px; page-break-inside:avoid;"><strong>${this.esc(s.university)} ${this.esc(s.faculty)}</strong>（${this.esc(s.priority || "")}／${this.esc(s.examType || "")}）${(s.tasks || []).map((t) => `<div class="tk">${t.done ? "☑" : "☐"} ${this.esc(t.title)}</div>`).join("")}${s.links && s.links.guidelineUrl ? `<div class="sm">募集要項：${this.esc(s.links.guidelineUrl)}</div>` : ""}</div>`).join("")}</div>`;
+        if (mode !== "calendar") h += `<div class="${mode === "schools" ? "" : "pg"}"><h2>${mode === "schools" ? "志望校ごとの手続きチェックと募集要項" : "② 志望校ごとの手続きチェックと募集要項"}</h2>${schools.map((s) => `<div style="margin-bottom:10px; page-break-inside:avoid;"><strong>${this.esc(s.university)} ${this.esc(s.faculty)}</strong>（${this.esc(this.rankLabel(s.priority))}／${this.esc(s.examType || "")}）${(s.tasks || []).map((t) => `<div class="tk">${t.done ? "☑" : "☐"} ${this.esc(t.title)}</div>`).join("")}${s.links && s.links.guidelineUrl ? `<div class="sm">募集要項：${this.esc(s.links.guidelineUrl)}</div>` : ""}</div>`).join("")}</div>`;
         document.getElementById("printArea").innerHTML = h;
         window.print();
       },
@@ -734,19 +734,26 @@
           </section>
 
           <section class="card">
-            <h2 class="section-title">🏫 志望校一覧（${schools.length}枠）</h2>
+            <h2 class="section-title">🏫 志望校一覧（${schools.length}枠・志望順）</h2>
             ${schools.map(s => {
               const done = s.tasks.filter(t => t.done).length;
               return `
                 <div class="deadline-item" data-open="${this.esc(s.id)}">
                   <div class="deadline-top">
                     <strong style="font-size:1.05rem;">${this.esc(s.university)} ${this.esc(s.faculty)}</strong>
-                    <span class="badge ${s.priority === "第一志望" ? "badge-priority-1" : "badge-priority-2"}">${this.esc(s.priority)}</span>
+                    <span class="badge ${s.priority === "第一志望" ? "badge-priority-1" : "badge-priority-2"}" style="font-size:0.95rem;">${this.esc(this.rankLabel(s.priority))}</span>
                   </div>
                   <div style="font-size:0.9rem; color:#4b5563;">手続き：<strong>${done}/${s.tasks.length}</strong> 完了 ／ 試験日：<strong>${ExamLogic.formatDateJa(s.dates?.examDate)}</strong></div>
                 </div>`;
             }).join("")}
           </section>`;
+      },
+      rankLabel(p) {
+        const m = String(p || "").match(/^第(一|\d+)志望$/);
+        if (!m) return p || "";
+        const n = m[1] === "一" ? 1 : parseInt(m[1], 10);
+        const c = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩"][n - 1] || String(n);
+        return c + " " + p;
       },
       renderCalendar() {
         const schools = this.state.data.schools;
@@ -846,7 +853,7 @@
             return `
               <div class="card">
                 <div style="margin-bottom:6px;">
-                  <span class="badge ${s.priority === "第一志望" ? "badge-priority-1" : "badge-priority-2"}">${this.esc(s.priority)}</span>
+                  <span class="badge ${s.priority === "第一志望" ? "badge-priority-1" : "badge-priority-2"}" style="font-size:0.95rem;">${this.esc(this.rankLabel(s.priority))}</span>
                   <span class="badge badge-priority-3">2027年度入試</span>
                 </div>
                 <h3 style="margin:0; font-size:1.25rem;">${this.esc(s.university)} ${this.esc(s.faculty)}</h3>
