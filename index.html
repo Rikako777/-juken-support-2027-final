@@ -520,14 +520,14 @@
           const total = t.y ? t.y.reduce((a, b) => a + b, 0) + (t.extraAmt || 0) : null;
           return { sc, t, total };
         }).sort((a, b) => (a.total === null) - (b.total === null) || (a.total || 0) - (b.total || 0));
-        let h = `<div class="mn"><h1>ももちゃん 2027年度 大学の学費・入学金まとめ</h1><div class="sm">印刷日：${ExamLogic.todayStr()}　※各大学の公表資料をもとにした目安です。最終的な金額は、合格後の入学手続要項で確認してください。</div>`;
+        let h = `<div class="mn"><h1>2027年度 大学の学費・入学金まとめ</h1><div class="sm">印刷日：${ExamLogic.todayStr()}　※各大学の公表資料をもとにした目安です。最終的な金額は、合格後の入学手続要項で確認してください。</div>`;
         h += `<h2>① 4年間の学費（円）</h2><table><tr><th>大学・学部</th><th>1年目<br>(入学金含む)</th><th>2年目</th><th>3年目</th><th>4年目</th><th>その他</th><th>4年間の合計</th><th>確認状況</th></tr>${rows.map(({ sc, t, total }) => `<tr><td>${this.esc(sc.university)} ${this.esc(sc.faculty)}</td>${t.y ? t.y.map((v) => `<td class="n" style="text-align:right">${yen(v)}</td>`).join("") : "<td colspan=4>未確認</td>"}<td>${this.esc(t.extra || "")}</td><td class="n" style="text-align:right"><strong>${total !== null ? yen(total) : "-"}</strong></td><td>${stTxt[t.st]}</td></tr>`).join("")}</table>`;
         h += `<div class="sm" style="margin-top:4px;">教科書代・実習費・留学費用などは含みません。「一部仮定で計算」は、2年目以降の金額が資料になく、初年度から入学金を引いた額が続くと仮定したものです（法政は2026年度入学者の金額、明治は表の列の読み取りが推定）。</div>`;
         h += `<h2 style="margin-top:12px;">② 入学金（キープ）と手続きの期限</h2><table><tr><th>大学・学部</th><th>手続締切</th><th>先に払う金額</th><th>残りの学費</th><th>返金</th></tr>${schools.filter((x) => this.KEEP_INFO[x.id]).sort((a, b) => (a.dates.enrollmentDeadline || "").localeCompare(b.dates.enrollmentDeadline || "")).map((sc) => { const k = this.KEEP_INFO[sc.id]; return `<tr><td>${this.esc(sc.university)} ${this.esc(sc.faculty)}</td><td>${ExamLogic.formatDateJa(sc.dates.enrollmentDeadline)}</td><td>${this.esc(k.hold)}</td><td>${this.esc(k.rest)}</td><td>${this.esc(k.refund)}</td></tr>`; }).join("")}</table><div class="sm" style="margin-top:4px;">第一志望は立教大学観光学部（合格発表 2/20）。入学金は、払ったあとに入学しなくても返金されないのが一般的です。</div></div>`;
         document.getElementById("printArea").innerHTML = h;
         window.print();
       },
-      printAll() {
+      printAll(mode) {
         const wk = ["日", "月", "火", "水", "木", "金", "土"];
         const schools = this.state.data.schools;
         const events = ExamLogic.getAllEvents(schools);
@@ -540,9 +540,9 @@
         const months = [...new Set(rows.map((r) => r.d.slice(0, 7)))].sort();
         const byDate = {};
         events.forEach((e) => { (byDate[e.date] = byDate[e.date] || []).push(e); });
-        let h = `<h1>ももちゃん 2027年度 受験スケジュール</h1><div class="sm">印刷日：${ExamLogic.todayStr()}　※日程は公式の入試要項で最終確認</div>`;
-        h += `<h2>① 日程一覧</h2><table><tr><th>日付</th><th>大学・学部</th><th>内容</th></tr>${rows.map((r) => `<tr><td>${md(r.d)}</td><td>${this.esc(r.u)}</td><td>${this.esc(r.t)}</td></tr>`).join("")}</table>`;
-        months.forEach((mk) => {
+        let h = `<h1>2027年度 ${mode === "schools" ? "志望校一覧と手続き" : mode === "calendar" ? "受験カレンダー" : "受験スケジュール"}</h1><div class="sm">印刷日：${ExamLogic.todayStr()}　※日程は公式の入試要項で最終確認</div>`;
+        if (mode !== "schools") h += `<h2>① 日程一覧</h2><table><tr><th>日付</th><th>大学・学部</th><th>内容</th></tr>${rows.map((r) => `<tr><td>${md(r.d)}</td><td>${this.esc(r.u)}</td><td>${this.esc(r.t)}</td></tr>`).join("")}</table>`;
+        (mode === "schools" ? [] : months).forEach((mk) => {
           const [y, m] = mk.split("-").map(Number);
           const first = new Date(y, m - 1, 1), last = new Date(y, m, 0).getDate();
           let cells = ""; let col = 0; let tr = "<tr>";
@@ -562,7 +562,7 @@
           if (col) { while (col < 7) { tr += "<td></td>"; col++; } cells += tr + "</tr>"; }
           h += `<div class="pg"><h2>${y}年${m}月</h2><table class="mgrid"><tr>${wk.map((w) => `<th>${w}</th>`).join("")}</tr>${cells}</table></div>`;
         });
-        h += `<div class="pg"><h2>② 志望校ごとの手続きチェックと募集要項</h2>${schools.map((s) => `<div style="margin-bottom:10px; page-break-inside:avoid;"><strong>${this.esc(s.university)} ${this.esc(s.faculty)}</strong>（${this.esc(s.priority || "")}／${this.esc(s.examType || "")}）${(s.tasks || []).map((t) => `<div class="tk">${t.done ? "☑" : "☐"} ${this.esc(t.title)}</div>`).join("")}${s.links && s.links.guidelineUrl ? `<div class="sm">募集要項：${this.esc(s.links.guidelineUrl)}</div>` : ""}</div>`).join("")}</div>`;
+        if (mode !== "calendar") h += `<div class="${mode === "schools" ? "" : "pg"}"><h2>${mode === "schools" ? "志望校ごとの手続きチェックと募集要項" : "② 志望校ごとの手続きチェックと募集要項"}</h2>${schools.map((s) => `<div style="margin-bottom:10px; page-break-inside:avoid;"><strong>${this.esc(s.university)} ${this.esc(s.faculty)}</strong>（${this.esc(s.priority || "")}／${this.esc(s.examType || "")}）${(s.tasks || []).map((t) => `<div class="tk">${t.done ? "☑" : "☐"} ${this.esc(t.title)}</div>`).join("")}${s.links && s.links.guidelineUrl ? `<div class="sm">募集要項：${this.esc(s.links.guidelineUrl)}</div>` : ""}</div>`).join("")}</div>`;
         document.getElementById("printArea").innerHTML = h;
         window.print();
       },
@@ -750,6 +750,7 @@
         const schools = this.state.data.schools;
         const events = ExamLogic.getAllEvents(schools);
         const modeTabs = `
+          <button type="button" class="btn btn-primary btn-block" style="margin-bottom:10px;" data-print="calendar">🖨️ カレンダーを印刷する</button>
           <div class="sub-tabs">
             <button type="button" class="sub-tab-btn ${this.state.calendarMode === "month" ? "active" : ""}" data-cal-mode="month">🗓️ 月カレンダー</button>
             <button type="button" class="sub-tab-btn ${this.state.calendarMode === "list" ? "active" : ""}" data-cal-mode="list">📋 リストで見る</button>
@@ -834,6 +835,7 @@
             <h2 class="section-title" style="margin:0;">🏫 志望校・募集要項・手続き</h2>
             <button type="button" class="btn btn-primary" id="addSchoolBtn">＋ 追加</button>
           </div>
+          <button type="button" class="btn btn-primary btn-block" style="margin-bottom:12px;" data-print="schools">🖨️ 志望校一覧を印刷する</button>
           ${this.state.data.schools.map(s => {
             const done = s.tasks.filter(t => t.done).length;
             const gUrl = s.links?.guidelineUrl?.trim();
@@ -1171,7 +1173,7 @@
         main.querySelectorAll("[data-day]").forEach((el) => {
           el.addEventListener("click", () => this.openDayModal(el.dataset.day));
         });
-        document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => this.printAll()));
+        document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => this.printAll(b.dataset.print)));
         document.querySelectorAll("[data-print-money]").forEach((b) => b.addEventListener("click", () => this.printMoney()));
         const ttSave = document.getElementById("saveTimetreeBtn");
         if (ttSave) ttSave.addEventListener("click", () => {
