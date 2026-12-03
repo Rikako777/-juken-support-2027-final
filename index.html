@@ -233,25 +233,25 @@
 
   <script>
     const INITIAL_MOMO_DATA = {
-      version: "3.3",
+      version: "3.4",
       targetYear: "2027年度入試",
       updatedAt: "2026-11-24T09:08:00.000Z",
       schools: [
         {
-          id: "rikkyo_tourism_2027",
-          note: "日程は、ベネッセの2027年度入試情報と一致しました。試験日は2/12です（ご確認済み）。",
+          id: "rikkyo_econ_2027",
+          note: "経済学部の一般選抜は、2/6・8・9・12・13の5日程で実施されます。アプリでは試験日を2/12に設定しています。日程・学費は2027年度の公式要項で確認しました。",
           university: "立教大学",
-          faculty: "観光学部",
+          faculty: "経済学部 経済学科",
           examType: "一般選抜",
           priority: "第一志望",
           dates: { appStart: "2027-01-06", appEnd: "2027-01-21", appEndType: "消印有効", feeDeadline: "2027-01-21", examDate: "2027-02-12", resultDate: "2027-02-20", enrollmentDeadline: "2027-03-01" },
-          links: { guidelineUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", applicationUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", scheduleUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/index.html", lastChecked: "2026-11-30" },
+          links: { guidelineUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", applicationUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/generalguideline/", scheduleUrl: "https://www.rikkyo.ac.jp/admissions/undergraduate/index.html", lastChecked: "2026-12-03" },
           tasks: [
-            { id: "t_rikkyo_t1", title: "試験日は2/12で受験する", done: false },
-            { id: "t_rikkyo_t2", title: "高校へ調査書の発行を依頼する", done: false },
-            { id: "t_rikkyo_t3", title: "ネット出願登録・選考料＋サービス利用料（計36,100円）支払い（1/21締切）", done: false },
-            { id: "t_rikkyo_t4", title: "必要書類を郵送する（1/21締切）", done: false },
-            { id: "t_rikkyo_t5", title: "合格後：入学申込金200,000円を3/1までに、学費等（残り587,250円）を3/12までに納入（合計787,250円）", done: false }
+            { id: "t_rikkyo_e1", title: "試験日は2/12で受験する", done: false },
+            { id: "t_rikkyo_e2", title: "高校へ調査書の発行を依頼する", done: false },
+            { id: "t_rikkyo_e3", title: "ネット出願登録・選考料＋サービス利用料（計36,100円）支払い（1/21締切）", done: false },
+            { id: "t_rikkyo_e4", title: "必要書類を郵送する（1/21締切）", done: false },
+            { id: "t_rikkyo_e5", title: "合格後：入学申込金200,000円を3/1までに、学費等（残り587,250円）を3/12までに納入（合計787,250円）", done: false }
           ]
         },
         {
@@ -534,7 +534,7 @@
         let h = `<div class="mn"><h1>2027年度 大学の学費・入学金まとめ</h1><div class="sm">印刷日：${ExamLogic.todayStr()}　※各大学の公表資料をもとにした目安です。最終的な金額は、合格後の入学手続要項で確認してください。</div>`;
         h += `<h2>① 4年間の学費（円）</h2><table><tr><th>大学・学部</th><th>1年目<br>(入学金含む)</th><th>2年目</th><th>3年目</th><th>4年目</th><th>その他</th><th>4年間の合計</th><th>確認状況</th></tr>${rows.map(({ sc, t, total }) => `<tr><td>${this.esc(sc.university)} ${this.esc(sc.faculty)}</td>${t.y ? t.y.map((v) => `<td class="n" style="text-align:right">${yen(v)}</td>`).join("") : "<td colspan=4>未確認</td>"}<td>${this.esc(t.extra || "")}</td><td class="n" style="text-align:right"><strong>${total !== null ? yen(total) : "-"}</strong></td><td>${stTxt[t.st]}</td></tr>`).join("")}</table>`;
         h += `<div class="sm" style="margin-top:4px;">教科書代・実習費・留学費用などは含みません。「一部仮定で計算」は、2年目以降の金額が資料になく、初年度から入学金を引いた額が続くと仮定したものです（法政は2026年度入学者の金額、明治は表の列の読み取りが推定）。</div>`;
-        h += `<h2 style="margin-top:12px;">② 入学金（キープ）と手続きの期限</h2><table><tr><th>大学・学部</th><th>手続締切</th><th>先に払う金額</th><th>残りの学費</th><th>返金</th></tr>${schools.filter((x) => this.KEEP_INFO[x.id]).sort((a, b) => (a.dates.enrollmentDeadline || "").localeCompare(b.dates.enrollmentDeadline || "")).map((sc) => { const k = this.KEEP_INFO[sc.id]; return `<tr><td>${this.esc(sc.university)} ${this.esc(sc.faculty)}</td><td>${ExamLogic.formatDateJa(sc.dates.enrollmentDeadline)}</td><td>${this.esc(k.hold)}</td><td>${this.esc(k.rest)}</td><td>${this.esc(k.refund)}</td></tr>`; }).join("")}</table><div class="sm" style="margin-top:4px;">第一志望は立教大学観光学部（合格発表 2/20）。入学金は、払ったあとに入学しなくても返金されないのが一般的です。</div></div>`;
+        h += `<h2 style="margin-top:12px;">② 入学金（キープ）と手続きの期限</h2><table><tr><th>大学・学部</th><th>手続締切</th><th>先に払う金額</th><th>残りの学費</th><th>返金</th></tr>${schools.filter((x) => this.KEEP_INFO[x.id]).sort((a, b) => (a.dates.enrollmentDeadline || "").localeCompare(b.dates.enrollmentDeadline || "")).map((sc) => { const k = this.KEEP_INFO[sc.id]; return `<tr><td>${this.esc(sc.university)} ${this.esc(sc.faculty)}</td><td>${ExamLogic.formatDateJa(sc.dates.enrollmentDeadline)}</td><td>${this.esc(k.hold)}</td><td>${this.esc(k.rest)}</td><td>${this.esc(k.refund)}</td></tr>`; }).join("")}</table><div class="sm" style="margin-top:4px;">第一志望は立教大学経済学部（合格発表 2/20）。入学金は、払ったあとに入学しなくても返金されないのが一般的です。</div></div>`;
         document.getElementById("printArea").innerHTML = h;
         window.print();
       },
@@ -616,7 +616,7 @@
         this.bindEvents();
       },
       KEEP_INFO: {
-        rikkyo_tourism_2027: { hold: "入学申込金（入学金）200,000円を3/1までに納入", rest: "学費等は3/12までに納入（合計787,250円なら、残りは587,250円）。他大学の発表が3/12以降の人だけ、申請して許可を得れば3/24まで延納できます", refund: "入学金は返還されません。3/31までに辞退の手続をすれば、入学金を除く学費等が返還されます", status: "check", note: "第一志望。ここに合格したら、ほかのキープは不要です。2027年度の手続は、第三者のまとめ（2027年度の入学試験要項ベース）で確認しました。大学の手引が出たら最終確認してください。" },
+        rikkyo_econ_2027: { hold: "入学申込金（入学金）200,000円を3/1までに納入", rest: "学費等は3/12までに納入（合計787,250円なら、残りは587,250円）。他大学の発表が3/12以降の人だけ、申請して許可を得れば3/24まで延納できます", refund: "入学金は返還されません。3/31までに辞退の手続をすれば、入学金を除く学費等が返還されます", status: "check", note: "第一志望。ここに合格したら、ほかのキープは不要です。2027年度の手続は、第三者のまとめ（2027年度の入学試験要項ベース）で確認しました。大学の手引が出たら最終確認してください。" },
         hosei_econ_2027: { hold: "入学申込金（入学金）240,000円（法政大学の2027年度入学試験要項）", rest: "延期手続の場合、残りの学費（授業料など）は3/24までに納入。一括で納める場合の入学手続金は809,000円（入学金＋春学期の学費＋諸会費）", refund: "手続を完了して3/31までに辞退を届け出ると、入学申込金を除いた学費が返還されます。延期の第二次手続をしていなければ、入学申込金は返還されません", status: "official", note: "A方式の合格者は、他大学の発表待ちのための延期手続ができます（追加合格の人は一括のみ）。学籍関連情報の登録は、延期でも2/25までに必要です。" },
         toyo_econ_2027: { hold: "入学手続時に必要な額 760,000円（入学金250,000円＋学費の1/2＋その他の費用）。入学金だけを先に納める方法は、納付金表に載っていません", rest: "入学後の10月に505,000円を納入（2027年度入学生の納付金内訳・予定）", refund: "入学金は、入学を辞退した場合も、事情にかかわらず返還されません。提出した書類も返還されません", status: "official", note: "合格発表2/20のあと、手続締切2/26までに決めます。金額は納入予定額で、変わる場合があります。" },
         meiji_pol_2027: { hold: "入学金 200,000円（2027年度入学者用の学費表）", rest: "延納第一次：手続締切の3/4までに入学金200,000円。延納第二次：3/25までに残りの入学諸費用（全体では約802,000円）", refund: "入学金は返還されません。延納の第一次で、入学金だけを先に納めます", status: "official", note: "他大学の発表待ちの人のための延納手続です（入学金そのものは延納できません）。2027年度も、延納第二次は3/25です（2027年度要項ベースのまとめで確認）。" },
@@ -636,7 +636,7 @@
         toyo_econ_2027: { y: [1265000, 1015000, 1015000, 1015000], extra: "", st: "official", note: "初年度は、東洋大学の「2027年度入学生 納付金内訳（予定）」です（入学金250,000円・授業料790,000円・一般施設設備資金220,000円・甫水会費5,000円）。2年目以降は、東洋大学公式の在学生向け「納入額について（2026年度）」で確認できます。2025年度入学生（授業料790,000円で、2027年度入学生と同額）の2年次が1,015,000円（授業料790,000円＋一般施設設備資金220,000円＋甫水会費5,000円）です。3・4年次も同じ構造なので、同額としています。出典：https://sites.google.com/toyo.jp/gakuhi/tuitionandfees/2026" },
         komazawa_econ_2027: { y: [1297000, 1077000, 1077000, 1077000], extra: "", st: "official", note: "駒澤大学の「学費等一覧（2027年度入学者）」。1年目は入学登録料180,000円・授業料820,000円・施設設備資金220,000円・教育充実費27,000円・教育後援会入会金5,000円・同窓会費35,000円・教育後援会費10,000円。2年目以降は、入学時のみの費用（◇印）を除いた額です。" },
         hosei_econ_2027: { y: [1364000, 1118000, 1118000, 1118000], extra: "卒業生組織の会費30,000円（4年次）", extraAmt: 30000, st: "official", note: "初年度は、法政大学の2027年度入学試験要項の学費明細（経済学部 現代ビジネス学科）です。入学申込金24万円、授業料87.2万円、教育充実費23.8万円、学会費1,000円、後援会費13,000円です。2年目以降は、法政大学公式「2026年度学費一覧（学部）」で、授業料・教育充実費が入学年度で固定されることを確認しました。2027年度入学生は授業料872,000円・教育充実費238,000円で、諸会費は2・3年次8,000円、4年次38,000円（校友会費30,000円を含む）です。計算すると2・3年次1,118,000円、4年次1,148,000円となり、表の数値と一致します。出典：https://www.hosei.ac.jp/application/files/6217/8176/6062/HP2026.pdf" },
-        rikkyo_tourism_2027: { y: [1374500, 1174500, 1174500, 1174500], extra: "校友会終身会費50,000円（4年目の春学期）", extraAmt: 50000, st: "official", note: "立教大学の「2027年度 学費その他の納入金一覧表」。入学金20万円、授業料1,171,000円（毎年同額）、学生健康保険互助組合費3,500円（毎年）です。" },
+        rikkyo_econ_2027: { y: [1374500, 1174500, 1174500, 1174500], extra: "校友会終身会費50,000円（4年目の春学期）", extraAmt: 50000, st: "official", note: "立教大学の「2027年度 学費その他の納入金一覧表」。入学金20万円、授業料1,171,000円（毎年同額）、学生健康保険互助組合費3,500円（毎年）です。" },
         aoyama_econ_2027: { y: [1355000, 1285000, 1295000, 1335000], extra: "", st: "official", note: "青山学院大学の「2027年度入学者学費等一覧」（経済学科・現代経済デザイン学科）。入学金は8万円に下がり、授業料は毎年5,000円ずつ上がります。4年目には校友会費30,000円が入っています。" }
       },
       renderTuition() {
@@ -671,7 +671,7 @@
       },
       renderKeep() {
         const schools = this.state.data.schools;
-        const rk = schools.find((x) => x.id === "rikkyo_tourism_2027") || schools.find((x) => x.university === "立教大学");
+        const rk = schools.find((x) => x.id === "rikkyo_econ_2027") || schools.find((x) => x.university === "立教大学");
         const rkResult = rk && rk.dates && rk.dates.resultDate;
         const stLabel = { official: "✅ 2027年度の公式情報", prev: "🕘 前年度の情報から", check: "❗ 要確認" };
         const stColor = { official: "#e6f4ea", prev: "#fff7e0", check: "#fdeaea" };
